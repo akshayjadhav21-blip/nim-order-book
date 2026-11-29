@@ -109,6 +109,58 @@ tr.pend td{background:var(--warnbg)}
 .reschoice small{font-size:12px;color:var(--muted,#666)}
 .resl{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
 .resl textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);resize:vertical}
+.lnban{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--accent);background:var(--warnbg);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;margin-bottom:10px}
+.lnban.over{border-color:var(--bad);background:#fde2e1}
+.lnban .lnbi{font-size:26px} .lnban>span:nth-child(2){flex:1} .lnbgo{font-weight:700;color:var(--brand)} .lnover{background:var(--bad);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700}
+.lnnewrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lnnewrow .big-btn{flex-direction:column;align-items:flex-start;gap:4px;font-size:17px;padding:12px}
+.bb-loan{background:#5b3fa0;color:#fff}
+.bb-ln1{background:#e0ecff;color:#1d4ed8} .bb-ln2{background:var(--warnbg);color:var(--ink)}
+.lncard{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);border-left:6px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.lncard.st-remind,.lncard.st-due{border-left-color:var(--accent)} .lncard.st-over{border-left-color:var(--bad)} .lncard.st-open{border-left-color:var(--info)} .lncard.st-returned,.lncard.st-billed{border-left-color:var(--ok);opacity:.85} .lncard.st-cancelled{opacity:.6}
+.lncard .trc1 b.mono{white-space:nowrap} .lnparty{font-size:15px} .lnparts{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnkind{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px} .lnkind.k-loan{background:#e0ecff;color:#1d4ed8} .lnkind.k-mpy{background:var(--warnbg);color:#8a5a00;border:1px solid var(--accent)}
+.lnst{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
+.lnst.st-open{background:#e0ecff;color:#1d4ed8} .lnst.st-remind,.lnst.st-due{background:var(--accent);color:var(--accent-ink)} .lnst.st-over{background:var(--bad);color:#fff} .lnst.st-returned,.lnst.st-billed{background:var(--okbg);color:var(--ok)}
+.sugg .lnaddnew{flex-direction:row!important;flex-wrap:wrap;gap:4px;align-items:center!important;font-size:14px;border:1.5px dashed var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important;font-weight:700;justify-content:center}
+.lnnewpn{margin:0;padding:6px 10px;border-radius:8px;background:var(--okbg);color:var(--ok);font-size:13px}
+.btn.lnordbtn{width:100%;min-height:52px;padding:14px;font-size:17px;font-weight:700;border:2px solid var(--brand);color:#fff;background:var(--brand)} .btn.lnordbtn:hover{filter:brightness(1.12)}
+.lnordone{padding:8px 10px;border-radius:10px;background:var(--okbg);color:var(--ok);font-size:13px;display:flex;flex-direction:column;gap:6px} .lnordsend{display:flex;gap:6px;flex-wrap:wrap} .lnordsend .btn{font-weight:700;text-decoration:none}
+.lnordbox{gap:6px} .lnordrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)} .lnordrow.off{opacity:.5}
+.lnordp{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px} .lnordp .cnm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnck{width:28px;height:28px;flex:0 0 auto;border-radius:7px;border:2px solid var(--brand);background:var(--panel);color:#fff;font-weight:800;cursor:pointer} .lnck.on{background:var(--ok);border-color:var(--ok)}
+.lnordrow .stepper.lnstep{gap:4px} .lnordrow .stepper.lnstep button{width:30px;height:32px;border:0;border-radius:7px;background:var(--brand);color:#fff;font-size:16px;font-weight:700} .lnordrow .stepper.lnstep input{width:40px;height:32px;padding:2px;text-align:center;font-size:14px;border:1.5px solid var(--line);border-radius:7px}
+.lnurg{align-self:flex-start;border:1.5px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)} .lnurg.on{border-color:var(--bad);color:var(--bad);background:#fde2e1}
+.lnform{display:flex;flex-direction:column;gap:6px} .lnform>label.l{font-size:12px!important;margin:2px 0 0!important;font-weight:600;color:var(--muted)} .lnform .dven .lnin{padding-right:26px} .lnkseg{align-self:stretch;display:flex} .lnkseg button{flex:1;padding:9px 6px;font-size:13px}
+.lnrule{margin:2px 0;padding:4px 10px;border-radius:8px;background:var(--warnbg);border:1px solid var(--accent);font-size:12px;align-self:flex-start}
+.lnadd{display:flex;flex-direction:column;gap:5px;border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px}
+.lnl{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.lnin{height:38px;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}
+.lnin:focus{border-color:var(--accent);outline:none}
+.lnqrow .lnl:first-child{flex:0 0 auto} .lnstep{display:flex!important;align-items:center;gap:4px;width:auto!important} .lnadd .stepper.lnstep button{width:34px;height:38px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-size:18px;font-weight:700}
+.lnadd .stepper.lnstep input{width:50px;height:38px;padding:2px;text-align:center;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:var(--panel);color:var(--ink)}
+.lnform .sugg button{padding:6px 10px} .lnform .sugg button b{font-size:14px}
+.lnqrow{display:flex;align-items:flex-end;gap:10px} .lnaddbtn{min-height:42px!important;font-size:15px!important}
+.lnacts{display:flex;gap:8px;flex-wrap:wrap} .lnacts .btn{flex:1 1 200px;padding:12px;font-weight:700;white-space:normal;text-align:center}
+.lnclosed{padding:10px 12px;border-radius:10px;background:var(--okbg);margin:0} .lnlog summary{cursor:pointer;font-weight:600;margin-top:6px}
+.lndeskform .lnform{max-width:640px}
+.rvtr{border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.rvtr.on{border-style:solid;border-color:var(--accent);background:var(--warnbg)}
+.rvtr-tg{display:flex;align-items:center;gap:10px;border:none;background:none;padding:4px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rvtr-tg .rvtick{width:26px;height:26px;border-radius:7px;border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:0 0 auto}
+.rvtr.on .rvtr-tg .rvtick{background:var(--ok);border-color:var(--ok)}
+.rvtr-tg small{display:block;font-size:12px;color:var(--muted)}
+.rvtr-all{display:flex;flex-direction:column;gap:4px;padding:6px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.rvtr-row{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.rvtr-p{display:flex;flex-direction:column;font-size:13px}
+.rvtr-f{display:flex;gap:8px;align-items:flex-start}
+.rvtr-f label{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px}
+.rvtr-f input[type=number]{width:64px;height:40px;text-align:center;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:var(--panel);color:var(--ink)}
+.rvtr-g{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .rvtr-g>label{font-size:12px;font-weight:600}
+.rvgdw .gdrow{display:flex;gap:6px} .rvgdin{flex:1;min-width:0;height:40px;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;background:var(--panel);color:var(--ink)}
+.rvgdin.ok{border-color:var(--ok);background:var(--okbg)} .rvgdin.bad{border-color:var(--bad)}
+.gdtog.sm{width:40px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;color:var(--ink)}
+.rvgddd .gddrop{max-height:190px}
 .rvrev{border:2px solid var(--accent);border-radius:12px;overflow:hidden;background:var(--panel)}
 .rvrev-head{background:var(--warnbg);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .rvrev-head>b{font-size:16px}
@@ -732,9 +784,9 @@ const t = k => (T[S.phone.lang]||T.en)[k] ?? T.en[k] ?? k;
 /* ---------- state ---------- */
 const emptyForm = () => ({pn:"",item:null,vendor:"",qty:1,rate:"",customer:"",urgent:false,note:"",sort:"recent",editId:null,lines:[]});
 const S = {
-  claims:[], drafts:[], transfers:[], godowns:[], groups:[], cats:[], items:[], stockItems:[], newParts:[], empReqs:[], pos:[], history:[], vendors:[], employees:[], orders:{},
+  claims:[], drafts:[], transfers:[], loans:[], customers:[], godowns:[], groups:[], cats:[], items:[], stockItems:[], newParts:[], empReqs:[], pos:[], history:[], vendors:[], employees:[], orders:{},
   chunkIds:{stock:[],hist:[]}, chunks:{stock:{},hist:{}},
-  loaded:{stock:false,hist:false,vendors:false,employees:false,orders:false,newparts:false,empreq:false,pos:false,groups:false,cats:false,drafts:false,claims:false,godowns:false,transfers:false},
+  loaded:{stock:false,hist:false,vendors:false,employees:false,orders:false,newparts:false,empreq:false,pos:false,groups:false,cats:false,drafts:false,claims:false,godowns:false,transfers:false,loans:false,customers:false},
   db:null, mode:"connecting", lastSync:null, prevUpd:{}, flash:{},
   phone:{user:null,screen:"login",pinFor:null,pin:"",pinErr:false,lang:"en",offline:false,queue:[],frozen:null,form:emptyForm(),last:null,toast:null},
   desk:{tab:"book",userId:"",pendingOnly:false,filters:{vendor:"",status:"",emp:"",from:"",to:"",urgent:false,issues:false,q:""},form:null,groupStatus:"Pending",stockQ:"",stockAdd:null,stockEdit:null,importPrev:null,histPrev:null,vendEdit:null,vendAdd:null,empAdd:null,confirmClear:false,copyText:null},
@@ -855,13 +907,18 @@ async function initDb(){
       done(); onData();
     }, handleErr);
   }
-  for(const name of ["vendors","employees","groups","cats","godowns"]){
+  for(const name of ["vendors","employees","groups","cats","godowns","customers"]){
     db.doc(`master/${name}`).onSnapshot(s=>{
       const d=s.exists?s.data():null; S[name]=d&&Array.isArray(d.list)?d.list:[];
       if(!s.metadata.fromCache || S[name].length) S.loaded[name]=true;
       done(); onData();
     }, handleErr);
   }
+  db.collection("loans").onSnapshot(snap=>{
+    S.loans=snap.docs.map(d=>d.data()).filter(x=>x&&x.id).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+    if(!snap.metadata.fromCache || snap.size) S.loaded.loans=true;
+    done(); onData();
+  }, handleErr);
   db.collection("transfers").onSnapshot(snap=>{
     S.transfers=snap.docs.map(d=>d.data()).filter(x=>x&&x.id).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
     if(!snap.metadata.fromCache || snap.size) S.loaded.transfers=true;
@@ -1208,8 +1265,9 @@ function recvReviewHTML(ctx){
       <span class="rvrev-tags">${!billed?`<span class="tg pend">Not billed → all ${o.qty} to Pending</span>`:iss?`<span class="tg bad">${esc(iss)}${bal&&iss==="Short"?` ${bal}`:""}</span>`:`<span class="tg ok">OK</span>`}${billed&&notBilled?`<span class="tg pend">${notBilled} not billed → Pending</span>`:""}${L.challan?`<span class="tg ch">📄 Challan</span>`:""}${L.issue&&L.note?`<span class="hint">${esc(L.note)}</span>`:""}</span></div>
       <div class="rvrev-q"><b>${q}</b><span class="hint">recd</span><span class="hint">${billed} billed · ${esc(o.qty)} ord.</span></div></div>`; });
   h+=`</div></div>`;
+  if(typeof rvTrSection==="function") h+=rvTrSection(ctx,ids);
   if(R.err) h+=`<p class="err" style="text-align:left;margin:0">${esc(R.err)}</p>`;
-  h+=`<button class="${big?"save-btn":"btn ok"}" data-act="rvconfirm" data-ctx="${ctx}">✓ Confirm &amp; save</button>
+  h+=`<button class="${big?"save-btn":"btn ok"}" data-act="rvconfirm" data-ctx="${ctx}">${R.trOn?"✓ Confirm: save receipt + transfer":"✓ Confirm &amp; save"}</button>
     <button class="btn rvback" data-act="rvback" data-ctx="${ctx}">← Back to make changes</button>`;
   return h;
 }
@@ -1387,6 +1445,8 @@ function renderPhone(){
     body=`<button class="big-btn bb-new" data-act="pgo" data-s="new"><span class="ico">➕</span><span>${esc(t("newOrder"))}<small>${esc(t("newSub"))}</small></span></button>
       <button class="big-btn bb-list" data-act="pgo" data-s="orders"><span class="ico">📋</span><span>${esc(t("myOrders"))}<small>${esc(t("mySub"))}</small></span></button>
       <button class="big-btn bb-recv" data-act="pgo" data-s="rvvendor"><span class="ico">📦</span><span>Receive Goods<small>Parcel arrived? Tick what came</small></span></button>
+      <button class="big-btn bb-loan" data-act="lngo"><span class="ico">⏳</span><span>Loan / Maal parat yene<small>${(()=>{ const n=typeof lnDue==="function"?lnDue().length:0, op=typeof lnOpen==="function"?lnOpen().length:0; return n?`⏰ ${n} due for return`:op?`${op} open · return or bill`:"Goods on approval – return or bill"; })()}</small></span></button>
+      ${typeof lnBannerHTML==="function"?lnBannerHTML("phone"):""}
       ${pend?`<p class="pending" style="margin:0">${pend} ${esc(t("pendingSync"))}</p>`:""}
       ${nd||nc?`<p class="hint" style="margin:0">☰ Menu: ${[nd?`${nd} unplaced order${nd===1?"":"s"}`:"",nc?`${nc} open claim${nc===1?"":"s"}`:""].filter(Boolean).join(" · ")}</p>`:""}`;
   } else if(P.screen==="new"){
@@ -1511,6 +1571,10 @@ function renderPhone(){
     head=`<div class="p-head"><button class="back" data-act="trback">${esc(t("back"))}</button><b>${ttl}</b></div>`;
     body= P.screen==="trlist" ? `<button class="big-btn bb-tr" data-act="trnew" data-ctx="phone">➕ New transfer${S.tr.phone.form&&S.tr.phone.form.lines.length?` (${S.tr.phone.form.lines.length} parts not yet created)`:""}</button>${trListHTML("phone")}`
         : P.screen==="trnew" ? (S.tr.phone.form?trFormHTML("phone"):"") : trViewHTML("phone");
+  } else if(/^ln(list|new|view)$/.test(P.screen) && typeof lnListHTML==="function"){
+    const L=S.ln.phone, ttl=P.screen==="lnlist"?"Loan / Maal parat yene":P.screen==="lnnew"?(L.form&&L.form.kind==="mpy"?"New Maal parat yene":"New Loan (from vendor)"):(lnById(L.view)||{}).no||"Entry";
+    head=`<div class="p-head"><button class="back" data-act="lnback">${esc(t("back"))}</button><b>${esc(ttl)}</b></div>`;
+    body= P.screen==="lnlist" ? lnPhoneListHTML() : P.screen==="lnnew" ? (L.form?lnFormHTML("phone"):"") : lnViewHTML("phone");
   } else if(P.screen==="tally" && typeof tallyHTML==="function"){
     head=`<div class="p-head"><button class="back" data-act="tlback" data-ctx="phone">${esc(t("back"))}</button><b>Import from Tally</b></div>`; body=tallyHTML("phone");
   } else if(P.screen==="invscan" && typeof invHTML==="function"){
@@ -1569,6 +1633,7 @@ function drawerHTML(){
     ${it(`data-act="isgo"`,"⚠️","Short &amp; damaged","Short, damaged or wrong parts",openIssues().length?`<span class="drbadge" style="background:var(--bad);color:#fff">${openIssues().length}</span>`:"")}
     ${it(`data-act="chgo"`,"📄","On challan","Goods received without invoice",(()=>{ const n=liveOrders().filter(o=>o.onChallan).length; return n?`<span class="drbadge" style="background:#ffd43b">${n}</span>`:""; })())}
     ${it(`data-act="clgo"`,"🔁","Claims","Defective parts back to vendors",nc?`<span class="drbadge">${nc}</span>`:"")}
+    ${it(`data-act="lngo"`,"⏳","Loan / Maal parat yene","Goods on approval – return or bill",(()=>{ const n=typeof lnDue==="function"?lnDue().length:0, o=typeof lnOpen==="function"?lnOpen().length:0; return n?`<span class="drbadge" style="background:var(--bad);color:#fff">${n}</span>`:o?`<span class="drbadge">${o}</span>`:""; })())}
     ${it(`data-act="trgo"`,"🏬","Godown transfer","Transfer lists between godowns",(()=>{ const n=typeof trOpenCount==="function"?trOpenCount():0; return n?`<span class="drbadge" style="background:var(--accent);color:var(--accent-ink)">${n}</span>`:""; })())}
     <div class="drnet"><span><b>${P.offline?esc(t("offline")):esc(t("online"))}</b><br>${pend?`<span class="pending">${pend} ${esc(t("pendingSync"))}</span>`:`<span class="hint">Test: switch off to try offline</span>`}</span><button class="switch ${P.offline?"offline":""}" data-act="poffline" aria-label="Online or offline" aria-pressed="${!P.offline}"></button></div>
     <span style="flex:1"></span>
@@ -1656,7 +1721,7 @@ function applyItem(ctx, it){
 }
 
 /* ---------- desktop ---------- */
-const TABS=[["book","Order Book"],["byvendor","By Vendor"],["stock","Stock Items"],["vendors","Vendors"],["challans","On Challan"],["claims","Claims"],["transfers","Transfers"],["emps","Employees"],["log","Edit History"]];
+const TABS=[["book","Order Book"],["byvendor","By Vendor"],["stock","Stock Items"],["vendors","Vendors"],["challans","On Challan"],["claims","Claims"],["transfers","Transfers"],["loans","Loan & MPY"],["emps","Employees"],["log","Edit History"]];
 function renderDesk(){
   const D=S.desk, u=deskUser();
   if(!D.userId && u.id) D.userId=u.id;
@@ -1670,7 +1735,7 @@ function renderDeskBody(){ renderDeskBody0(); applyGSearch($("#dbody")); }
 function renderDeskBody0(){
   const D=S.desk, el=$("#dbody"); if(!el) return;
   if(D.tab==="book"){
-    el.innerHTML=`<div id="d-tiles"></div><div class="toolbar"><button class="btn pri" data-act="dnew">➕ New order</button><button class="btn" data-act="tlopen" data-ctx="desk">📥 Import from Tally</button><button class="btn dark" data-act="invopen" data-ctx="desk">🧾 Scan invoice</button><button class="btn" data-act="scan" data-ctx="desk" ${D.form?"":"hidden"}>📷 Scan part no. (webcam)</button><span class="grow"></span><button class="btn danger sm" data-act="dclear">${D.confirmClear?`Click again to delete all ${Object.keys(S.orders).length} orders`:"Clear all orders (test only)"}</button></div>
+    el.innerHTML=`<div id="d-lnban">${typeof lnBannerHTML==="function"?lnBannerHTML("desk"):""}</div><div id="d-tiles"></div><div class="toolbar"><button class="btn pri" data-act="dnew">➕ New order</button><button class="btn" data-act="tlopen" data-ctx="desk">📥 Import from Tally</button><button class="btn dark" data-act="invopen" data-ctx="desk">🧾 Scan invoice</button><button class="btn" data-act="scan" data-ctx="desk" ${D.form?"":"hidden"}>📷 Scan part no. (webcam)</button><span class="grow"></span><button class="btn danger sm" data-act="dclear">${D.confirmClear?`Click again to delete all ${Object.keys(S.orders).length} orders`:"Clear all orders (test only)"}</button></div>
       <div id="d-drafts"></div>
       <div id="d-form">${D.form?dformHTML():""}</div>
       ${D.tileOn?`<div class="showing" id="d-showing">Showing: ${{p:"Pending orders",u:"Urgent & pending orders",o:"Ordered, not received",r:"Received today"}[D.tileOn]}<button class="btn sm" data-act="tileclear">✕ Show all orders</button></div>`:""}
@@ -1683,6 +1748,7 @@ function renderDeskBody0(){
   else if(D.tab==="log") el.innerHTML=logHTML();
   else if(D.tab==="claims" && typeof claimsTabRender==="function") claimsTabRender(el);
   else if(D.tab==="transfers" && typeof trDeskHTML==="function") el.innerHTML=trDeskHTML();
+  else if(D.tab==="loans" && typeof lnDeskHTML==="function") el.innerHTML=lnDeskHTML();
   else if(D.tab==="challans" && typeof challanRender==="function") el.innerHTML=challanRender("desk");
 }
 function renderDrafts(){
@@ -1965,6 +2031,7 @@ function renderModal0(){
   if(!S.desk.auth && S.inv && S.inv.desk && typeof invModalHTML==="function"){ m.innerHTML=invModalHTML(); return; }
   if(!S.desk.auth && S.tl && S.tl.desk && typeof tlModalHTML==="function"){ m.innerHTML=tlModalHTML(); return; }
   if(!S.desk.auth && S.tr && S.tr.desk.view && typeof trModalHTML==="function"){ m.innerHTML=trModalHTML(); return; }
+  if(!S.desk.auth && S.ln && S.ln.desk.view && typeof lnModalHTML==="function"){ m.innerHTML=lnModalHTML(); return; }
   if(!S.desk.auth && S.cl && S.cl.desk.modal && typeof claimModalHTML==="function"){ m.innerHTML=claimModalHTML(); return; }
   if(S.desk.auth){ m.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Owner authorisation"><h2 style="font-size:24px">🔒 Owner authorisation</h2>${authHTML()}</div></div>`; return; }
   if(S.desk.lists && !S.desk.partEdit){ m.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Groups and categories" style="width:min(760px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">Groups &amp; Categories</h2><button class="btn sm" data-act="lsclose">Close</button></div>${listsHTML()}</div></div>`; return; }
@@ -2011,8 +2078,12 @@ function onData(){
   else if(D.tab==="claims"){ if(typeof claimsTableRender==="function") claimsTableRender(); }
   else if(D.tab==="challans"){ if(!(S.chl&&S.chl.desk.match)) renderDeskBody(); }
   else if(D.tab==="transfers"){ if(typeof trDeskRefresh==="function") trDeskRefresh(); }
+  else if(D.tab==="loans"){ if(typeof lnDeskRefresh==="function") lnDeskRefresh(); }
   else renderDeskBody();
   if(S.tr&&S.tr.desk.view){ const a=document.activeElement; if(!(a&&a.closest&&a.closest("#modal")&&a.tagName==="INPUT")) renderModal(); }
+  if(typeof lnBannerRefresh==="function") lnBannerRefresh();
+  if(S.ln&&S.ln.desk.view){ const a=document.activeElement; if(!(a&&a.closest&&a.closest("#modal")&&/INPUT|TEXTAREA/.test(a.tagName))) renderModal(); }
+  if(P.user&&(P.screen==="lnlist"||P.screen==="lnview")){ const a=document.activeElement; if(!(a&&a.closest&&a.closest("#phone")&&/INPUT|TEXTAREA/.test(a.tagName))) renderPhone(); }
   if(P.user&&(P.screen==="trlist"||P.screen==="trview")){ const a=document.activeElement; if(!(a&&a.closest&&a.closest("#phone")&&a.tagName==="INPUT")) renderPhone(); }
   if(S.cl&&S.cl.desk.modal==="view"&&!S.cl.desk.act) renderModal();
   setTimeout(()=>{},0);
@@ -2420,8 +2491,16 @@ const ACT = {
   rvback(el){ const ctx=el.dataset.ctx, R=S.recvs[ctx]; if(!R) return; R.review=false; R.err=""; rerenderRecv(ctx); },
   async rvconfirm(el){
     const ctx=el.dataset.ctx; el.disabled=true;
+    const R0=S.recvs[ctx]; let trLines=null;
+    if(R0&&R0.trOn&&typeof rvTrLines==="function"){ trLines=rvTrLines(ctx); if(typeof trLines==="string"){ R0.err=trLines; el.disabled=false; rerenderRecv(ctx); return; } }
+    const billRef=R0?String(R0.billNo||R0.challanNo||"").trim():"";
     let r; try{ r=await saveRecv(ctx); }catch(e){ if(S.recvs[ctx]) S.recvs[ctx].err="Could not save. Check the connection and try again."; r=false; }
     if(!r){ rerenderRecv(ctx); return; }
+    if(trLines&&trLines.length){ try{ const t=await rvTrCreate(ctx,trLines,billRef);
+        if(ctx==="phone"){ S.tr.phone.view=t.id; S.phone.screen="trview"; renderPhone(); ptoast(`Receipt saved ✓ ${t.no} created – send it on WhatsApp`); }
+        else { S.tr.desk.view=t.id; renderModal(); dtoast(`Receipt saved ✓ ${t.no} created`); }
+        return; }
+      catch(e){ (ctx==="phone"?ptoast:dtoast)("Receipt saved ✓ but the transfer could not be created – make it from Godown transfer."); } }
     if(ctx==="phone"){ S.phone.rvres=r; S.phone.screen="rvdone"; renderPhone(); }
     else { renderModal(); dtoast(`Receipt saved ✓ ${r.full} full${r.part?`, ${r.part} part`:""}${r.pend?`, ${r.pend} back to Pending`:""}${r.issues?`, ${r.issues} problem${r.issues===1?"":"s"} flagged`:""}`); }
   },
@@ -4036,7 +4115,302 @@ Object.assign(CH,{
       await saveGodowns(list); dtoast(`${list.length} godowns imported ✓`);
     }catch(e){ dtoast((e&&e.message)||"Could not read the file."); } }
 });
+
+/* ---------- receive + godown transfer together ---------- */
+function rvTrRowsFor(ctx){ const R=S.recvs[ctx]; return R.ids.filter(id=>R.lines[id].on&&isOpen(S.orders[id])).map(id=>({id,o:S.orders[id],good:rvNums(S.orders[id],R.lines[id]).good})).filter(x=>x.good>0); }
+function rvTrSection(ctx,ids){
+  const R=S.recvs[ctx]; R.gd=R.gd||{}; R.tq=R.tq||{};
+  const rows=rvTrRowsFor(ctx);
+  let h=`<div class="rvtr ${R.trOn?"on":""}"><button class="rvtr-tg" data-act="rvtron" data-ctx="${ctx}" aria-pressed="${!!R.trOn}"><span class="rvtick">${R.trOn?"✓":""}</span><span><b>🏬 Also make godown transfer</b><small>Send these received parts to godowns in one go</small></span></button>`;
+  if(R.trOn){
+    if(!rows.length) h+=`<p class="hint" style="margin:6px 2px">Nothing received OK, so there is nothing to transfer.</p>`;
+    else h+=`<div class="rvtr-all"><span class="hint">Same godown for all:</span>${rvGdField(ctx,"*")}</div>`+rows.map(({id,o,good})=>{ const q=R.tq[id]??good;
+      return `<div class="rvtr-row"><div class="rvtr-p"><span class="mono">${esc(showPn(o.pn))}</span><span class="rvrev-name">${esc(showName(o.name))}</span></div>
+        <div class="rvtr-f"><label>Qty<input type="number" min="0" max="${good}" inputmode="numeric" data-in="rvtq" data-ctx="${ctx}" data-id="${esc(id)}" value="${esc(q)}"></label><div class="rvtr-g"><label>Godown</label>${rvGdField(ctx,id)}</div></div></div>`; }).join("")+
+      `<span class="hint">Qty to transfer is the qty received OK. Set it to 0 to keep a part out of the transfer.</span>`;
+  }
+  return h+`</div>`;
+}
+function rvGdField(ctx,id){ const R=S.recvs[ctx], v=R.gd[id]||"", ok=v&&gdValid(v), open=R.gdOpen===id;
+  return `<div class="rvgdw" data-gw="${esc(id)}"><div class="gdrow"><input class="mono rvgdin ${ok?"ok":v?"bad":""}" style="text-transform:uppercase" data-in="rvgd" data-ctx="${ctx}" data-id="${esc(id)}" value="${esc(v)}" placeholder="${id==="*"?"Choose to fill all":"Choose"}" autocomplete="off" aria-label="Godown"><button type="button" class="gdtog sm" data-act="rvgdtog" data-ctx="${ctx}" data-id="${esc(id)}" aria-label="Show godowns">▾</button></div><div class="rvgddd">${open?rvGdList(ctx,id):""}</div></div>`; }
+function rvGdList(ctx,id){ const R=S.recvs[ctx], q=R.gd[id]||"", m=gdMatches(q), hi=Math.min(R.gdHi||0,Math.max(0,m.length-1));
+  if(!m.length) return `<div class="gddrop"><p class="hint" style="margin:8px 10px;color:var(--bad)">No godown matches "${esc(q)}".</p></div>`;
+  return `<div class="gddrop" role="listbox">${m.map((g,i)=>`<button type="button" class="gdopt ${i===hi?"hi":""}" data-act="rvgdpick" data-ctx="${ctx}" data-id="${esc(id)}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`; }
+function rvGdRefresh(ctx,id){ const w=document.querySelector(`.rvgdw[data-gw="${CSS.escape(id)}"] .rvgddd`); if(w) w.innerHTML=S.recvs[ctx].gdOpen===id?rvGdList(ctx,id):"";
+  const i=document.querySelector(`[data-in="rvgd"][data-id="${CSS.escape(id)}"]`); if(i){ const v=S.recvs[ctx].gd[id]||""; i.classList.toggle("ok",!!v&&gdValid(v)); i.classList.toggle("bad",!!v&&!gdValid(v)); }
+  const h=w&&w.querySelector(".gdopt.hi"); if(h) h.scrollIntoView({block:"nearest"}); }
+function rvGdSet(ctx,id,g){ const R=S.recvs[ctx]; if(id==="*"){ R.gd["*"]=g; rvTrRowsFor(ctx).forEach(x=>R.gd[x.id]=g); } else R.gd[id]=g; R.gdOpen=null; R.gdHi=0; R.err=""; rerenderRecv(ctx); }
+function rvTrLines(ctx){ const R=S.recvs[ctx], out=[];
+  for(const {id,o,good} of rvTrRowsFor(ctx)){ const q=Math.max(0,Math.min(good,Math.round(Number(R.tq&&R.tq[id]!=null?R.tq[id]:good)||0))); if(!q) continue;
+    const g=R.gd[id]||""; if(!gdValid(g)) return `Choose a godown from the list for ${showPn(o.pn)}.`;
+    const it=itemByPn(o.pn); out.push({pn:o.pn,name:o.name||"",godown:gdCanon(g),qty:q,mrp:it&&it.mrp!=null&&it.mrp!==""?Number(it.mrp):(o.mrp??"")}); }
+  if(!out.length) return "Nothing to transfer – set at least one qty, or untick “Also make godown transfer”.";
+  return out; }
+async function rvTrCreate(ctx,lines,billRef){ const n=await nextNumber("tr"), u=trUser(ctx), now=new Date().toISOString();
+  const t={id:"tr"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), no:fmtTr(fyLabel(),n), lines, by:u.name, byId:u.id, created:now, status:"open", tallyVno:"", barcode:false, fromBill:billRef||"", log:[{t:now,who:u.name,dev:ctx,what:`Created with goods receipt${billRef?` (bill ${billRef})`:""}`}]};
+  await saveTransfer(t); return t; }
+Object.assign(ACT,{
+  rvtron(el){ const R=S.recvs[el.dataset.ctx]; if(!R) return; R.trOn=!R.trOn; R.err=""; R.gdOpen=null; rerenderRecv(el.dataset.ctx); },
+  rvgdtog(el){ const ctx=el.dataset.ctx, R=S.recvs[ctx], id=el.dataset.id; R.gdOpen=R.gdOpen===id?null:id; R.gdHi=0; document.querySelectorAll(".rvgddd").forEach(d=>d.innerHTML=""); rvGdRefresh(ctx,id); },
+  rvgdpick(el){ rvGdSet(el.dataset.ctx,el.dataset.id,el.dataset.g); }
+});
+Object.assign(IN,{
+  rvgd(el){ const ctx=el.dataset.ctx, R=S.recvs[ctx], id=el.dataset.id; R.gd[id]=el.value.toUpperCase(); R.gdOpen=id; R.gdHi=0; R.err=""; rvGdRefresh(ctx,id); },
+  rvtq(el){ const R=S.recvs[el.dataset.ctx]; R.tq=R.tq||{}; R.tq[el.dataset.id]=el.value; }
+});
+document.addEventListener("focusin",e=>{ const el=e.target; if(!el||!el.dataset||el.dataset.in!=="rvgd") return; const ctx=el.dataset.ctx, R=S.recvs[ctx]; if(!R||R.gdOpen===el.dataset.id) return; document.querySelectorAll(".rvgddd").forEach(d=>d.innerHTML=""); R.gdOpen=el.dataset.id; R.gdHi=0; rvGdRefresh(ctx,el.dataset.id); });
+document.addEventListener("keydown",e=>{ const el=e.target; if(!el||!el.dataset||el.dataset.in!=="rvgd") return; const ctx=el.dataset.ctx, R=S.recvs[ctx], id=el.dataset.id; if(!R) return; const m=gdMatches(R.gd[id]||"");
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(R.gdOpen!==id){ R.gdOpen=id; R.gdHi=0; } else R.gdHi=Math.max(0,Math.min(m.length-1,(R.gdHi||0)+(e.key==="ArrowDown"?1:-1))); rvGdRefresh(ctx,id); }
+  else if(e.key==="Enter"&&R.gdOpen===id&&m.length){ e.preventDefault(); rvGdSet(ctx,id,m[Math.min(R.gdHi||0,m.length-1)]); }
+  else if(e.key==="Escape"&&R.gdOpen===id){ R.gdOpen=null; rvGdRefresh(ctx,id); } });
 </script>
 
+
+<script>
+"use strict";
+/* ================= LOAN (from vendor) & MAAL PARAT YENE (to customer) ================= */
+const LN_KIND={
+  loan:{label:"Loan", long:"Loan (from vendor)", ico:"📥", party:"Vendor", days:3, remind:2, prefix:"LN",
+        ret:"↩ Returned to vendor", bill:"🧾 Vendor billed us", retS:"Returned to vendor", billS:"Billed by vendor"},
+  mpy:{label:"Maal parat yene", long:"Maal parat yene (to customer)", ico:"📤", party:"Customer", days:2, remind:1, prefix:"MP",
+        ret:"↩ Customer returned", bill:"🧾 Billed to customer", retS:"Returned by customer", billS:"Billed to customer"} };
+S.ln={ phone:{form:null,view:null,filter:"open",q:"",close:null,sure:null}, desk:{form:null,view:null,filter:"open",q:"",close:null,sure:null} };
+const lnById=id=>S.loans.find(x=>x.id===id);
+const lnUser=ctx=>ctx==="phone"?S.phone.user:deskUser();
+const addDays=(d,n)=>{ const x=new Date(d+"T00:00:00"); x.setDate(x.getDate()+n); return localDate(x.toISOString()); };
+const dayDiff=(a,b)=>Math.round((new Date(a+"T00:00:00")-new Date(b+"T00:00:00"))/864e5);
+const lnOpen=()=>S.loans.filter(x=>x.status==="open");
+function lnState(x){ if(x.status!=="open") return {k:x.status,txt:x.status==="returned"?LN_KIND[x.kind].retS:x.status==="billed"?LN_KIND[x.kind].billS:"Cancelled"};
+  const td=today(), left=dayDiff(x.dueDate,td);
+  if(left<0) return {k:"over",txt:`Overdue ${-left} day${left===-1?"":"s"}`,left};
+  if(left===0) return {k:"due",txt:"Due today",left};
+  if(td>=x.remindDate) return {k:"remind",txt:`⏰ Due ${left===1?"tomorrow":"in "+left+" days"}`,left};
+  return {k:"open",txt:`${left} days left`,left}; }
+const lnDue=()=>lnOpen().filter(x=>["over","due","remind"].includes(lnState(x).k));
+const lnPcs=x=>x.lines.reduce((a,l)=>a+(Number(l.qty)||0),0);
+function lnText(x){ const K=LN_KIND[x.kind], st=lnState(x);
+  const L=x.lines.map((l,i)=>`${i+1}) ${isTempPn(l.pn)?"":showPn(l.pn)+" – "}${l.name} · Qty ${l.qty}${l.mrp!==""&&l.mrp!=null?` · MRP ₹${Number(l.mrp).toLocaleString("en-IN")}`:""}`).join("\n");
+  if(x.kind==="mpy") return `*NEW INDIA MOTORS, KOLHAPUR*\nNamaskar ${x.party},\nThe following parts were given to you on ${fmtD(x.date)} for fitment trial (Maal parat yene – ${x.no}):\n\n${L}\n\nPlease return them by *${fmtD(x.dueDate)}*. If not returned, they will be billed in your name.\nThank you.`;
+  return `*NEW INDIA MOTORS, KOLHAPUR*\nTo: ${x.party}\nLoan ref ${x.no} – parts received from you on ${fmtD(x.date)} without bill:\n\n${L}\n\n${st.k==="open"?`We will return these by ${fmtD(x.dueDate)} or confirm billing.`:"Please note: we will return / confirm billing for these parts today."}`; }
+async function saveLoan(x){ x.updated=new Date().toISOString(); if(S.db) await S.db.doc(`loans/${x.id}`).set(x); else { const i=S.loans.findIndex(y=>y.id===x.id); if(i>=0) S.loans[i]=x; else S.loans.unshift(x); onData(); } }
+function lnLog(x,ctx,what){ x.log=[...(x.log||[]),{t:new Date().toISOString(),who:lnUser(ctx).name,dev:ctx,what}].slice(-30); }
+function lnRender(ctx){ if(ctx==="phone") renderPhone(); else { if(S.ln.desk.view) renderModal(); renderDeskBody(); } }
+
+/* ---------- reminders banner (phone home + desktop top) ---------- */
+function lnBannerHTML(ctx){ const d=lnDue(); if(!d.length) return "";
+  const a=d.filter(x=>x.kind==="loan"), b=d.filter(x=>x.kind==="mpy"), over=d.filter(x=>lnState(x).k==="over").length;
+  const parts=[a.length?`<b>${a.length}</b> loan${a.length===1?"":"s"} to return to vendor`:"",b.length?`<b>${b.length}</b> Maal parat yene to collect`:""].filter(Boolean).join(" · ");
+  return `<button class="lnban ${over?"over":""}" data-act="lnremind" data-ctx="${ctx}"><span class="lnbi">⏰</span><span><b>Reminder</b>${over?` <span class="lnover">${over} overdue</span>`:""}<br><span>${parts}</span></span><span class="lnbgo">Open ›</span></button>`; }
+function lnBannerRefresh(){ const d=document.getElementById("d-lnban"); if(d) d.innerHTML=lnBannerHTML("desk"); }
+
+/* ---------- list ---------- */
+function lnFiltered(ctx){ const L=S.ln[ctx], q=String(L.q||"").toUpperCase().trim();
+  return S.loans.filter(x=>L.filter==="all"?true:L.filter==="due"?(x.status==="open"&&["over","due","remind"].includes(lnState(x).k)):L.filter==="open"?x.status==="open":L.filter==="loan"?(x.kind==="loan"&&x.status==="open"):L.filter==="mpy"?(x.kind==="mpy"&&x.status==="open"):x.status!=="open")
+    .filter(x=>!q||[x.no,x.party,x.phone,x.by,x.note,x.billNo,...x.lines.flatMap(l=>[l.pn,showPn(l.pn),l.name])].join(" ").toUpperCase().includes(q))
+    .sort((a,b)=>a.status==="open"&&b.status==="open"?String(a.dueDate).localeCompare(String(b.dueDate)):String(b.created).localeCompare(String(a.created))); }
+function lnListHTML(ctx){ const L=S.ln[ctx], op=lnOpen();
+  const n={due:lnDue().length,open:op.length,loan:op.filter(x=>x.kind==="loan").length,mpy:op.filter(x=>x.kind==="mpy").length,closed:S.loans.filter(x=>x.status!=="open").length};
+  const chip=(k,l)=>`<button class="tlmb ${L.filter===k?"on":""}" data-act="lnfilter" data-ctx="${ctx}" data-f="${k}">${l}${n[k]!=null?` (${n[k]})`:""}</button>`;
+  return `<div class="trbar2">${chip("due","⏰ Due")}${chip("open","All open")}${chip("loan","📥 Loan")}${chip("mpy","📤 Maal parat")}${chip("closed","Closed")}</div>
+    <input type="search" class="tlsearch" placeholder="🔍 Search no., vendor, customer, part" data-in="lnq" data-ctx="${ctx}" value="${esc(L.q||"")}" autocomplete="off">
+    <div class="trlist" id="lnlist-${ctx}">${lnCardsHTML(ctx,lnFiltered(ctx))}</div>`; }
+function lnCardsHTML(ctx,list){ if(!list.length) return `<p class="hint">Nothing here.</p>`;
+  return list.map(x=>{ const K=LN_KIND[x.kind], st=lnState(x);
+    return `<button class="lncard st-${st.k}" data-act="lnview" data-ctx="${ctx}" data-id="${esc(x.id)}">
+      <span class="trc1"><span><span class="lnkind k-${x.kind}">${K.ico} ${K.label}</span> <b class="mono">${esc(x.no)}</b></span><span class="lnst st-${st.k}">${esc(st.txt)}</span></span>
+      <b class="lnparty">${esc(x.party)}</b>
+      <span class="hint">${x.lines.length} part${x.lines.length===1?"":"s"} · ${lnPcs(x)} pcs · ${x.kind==="mpy"?"given":"received"} ${fmtD(x.date)}${x.status==="open"?` · return by <b>${fmtD(x.dueDate)}</b>`:""}</span>
+      <span class="hint lnparts">${x.lines.slice(0,2).map(l=>esc(l.name||showPn(l.pn))).join(", ")}${x.lines.length>2?` +${x.lines.length-2}`:""}</span></button>`; }).join(""); }
+function lnPhoneListHTML(){ return `<div class="lnnewrow"><button class="big-btn bb-ln1" data-act="lnnew" data-ctx="phone" data-k="loan">📥 <span>New Loan<small>From vendor, no bill</small></span></button><button class="big-btn bb-ln2" data-act="lnnew" data-ctx="phone" data-k="mpy">📤 <span>Maal parat yene<small>To customer for fitment</small></span></button></div>${S.ln.phone.form&&S.ln.phone.form.lines.length?`<button class="addmore" data-act="lnresume" data-ctx="phone">✎ Continue unsaved entry (${S.ln.phone.form.lines.length} parts)</button>`:""}${lnListHTML("phone")}`; }
+
+/* ---------- form ---------- */
+const newLnForm=kind=>({kind, party:"", vid:"", phone:"", date:today(), note:"", lines:[], cur:{pn:"",name:"",qty:1,mrp:""}, err:"", review:false});
+function lnSuggHTML(ctx){ const F=S.ln[ctx].form, q=String(F.cur.pn||"").trim(); if(q.length<2||(F.picked&&norm(F.picked)===norm(q))) return "";
+  if(F.newPn&&norm(F.newPn)===norm(q)) return `<p class="lnnewpn">🆕 New part no. <b class="mono">${esc(gtPn(q))}</b> – now type the part name below.</p>`;
+  const m=matchItems(q,6), exact=m.some(x=>norm(x.it.pn)===norm(gtPn(q))||norm(showPn(x.it.pn))===norm(q));
+  return m.map(x=>`<button data-act="lnpick" data-ctx="${ctx}" data-pn="${esc(x.it.pn)}"><b>${esc(x.it.pn)}</b><span>${esc(x.it.name)}</span></button>`).join("")+
+    (exact?"":`<button class="lnaddnew" data-act="lnnewpn" data-ctx="${ctx}">➕ Not in the list? Add <b class="mono">${esc(gtPn(q))}</b> as a new part no.</button>`); }
+function lnFormHTML(ctx){ const F=S.ln[ctx].form, K=LN_KIND[F.kind], c=F.cur, inp="lnin";
+  if(F.review) return lnReviewHTML(ctx);
+  const due=addDays(F.date||today(),K.days), rem=addDays(F.date||today(),K.remind);
+  const vok=F.kind==="loan"&&vendorByName(F.party);
+  return `<div class="lnform">
+    <div class="cvseg lnkseg"><button class="${F.kind==="loan"?"on":""}" data-act="lnkind" data-ctx="${ctx}" data-k="loan">📥 Loan (from vendor)</button><button class="${F.kind==="mpy"?"on":""}" data-act="lnkind" data-ctx="${ctx}" data-k="mpy">📤 Maal parat yene</button></div>
+    ${F.kind==="loan"?`<label class="l">Vendor</label><div class="dven ${vok?"ok":F.party?"bad":""}"><input class="${inp}" data-combo="vendors" data-in="lnf" data-ctx="${ctx}" data-k="party" value="${esc(F.party)}" placeholder="Choose vendor ▾" autocomplete="off"></div>`
+      :`<label class="l">Customer / mechanic name</label><div class="dven ${lnCustByName(F.party)?"ok":""}"><input class="${inp}" data-in="lnf" data-ctx="${ctx}" data-k="party" value="${esc(F.party)}" placeholder="Type to search customers" autocomplete="off"></div><div class="sugg" id="lncust-${ctx}">${lnCustSuggHTML(ctx)}</div>
+        <label class="l">Customer mobile (for WhatsApp reminder)</label><input class="${inp}" type="tel" inputmode="tel" data-in="lnf" data-ctx="${ctx}" data-k="phone" value="${esc(F.phone)}" placeholder="10-digit mobile" autocomplete="off">`}
+    <label class="l">Reference</label><input class="${inp}" data-in="lnf" data-ctx="${ctx}" data-k="note" value="${esc(F.note)}" placeholder="${F.kind==="mpy"?"e.g. vehicle MH09 AB 1234, sent by Raju":"e.g. for Avinash, urgent job"}" autocomplete="off">
+    <label class="l">${F.kind==="mpy"?"Date given":"Date received"}</label><input class="${inp}" type="date" data-ch="lnf" data-ctx="${ctx}" data-k="date" value="${esc(F.date)}">
+    <p class="lnrule">⏰ Return by <b>${fmtD(due)}</b> · reminder <b>${fmtD(rem)}</b></p>
+    <div class="lnadd"><b>Add part</b>
+      <label class="lnl">Part no.<input class="lnin mono" style="text-transform:uppercase" data-in="lnf" data-ctx="${ctx}" data-k="pn" value="${esc(c.pn)}" placeholder="Type part no. or name" autocomplete="off"></label><div class="sugg" id="lnsug-${ctx}">${lnSuggHTML(ctx)}</div>
+      <label class="lnl">Part name<input class="lnin" data-in="lnf" data-ctx="${ctx}" data-k="name" value="${esc(c.name)}" placeholder="Part name" autocomplete="off"></label>
+      <div class="lnqrow"><label class="lnl">Qty<div class="stepper sm lnstep"><button data-act="lnq" data-ctx="${ctx}" data-d="-1">−</button><input type="number" min="1" inputmode="numeric" data-in="lnf" data-ctx="${ctx}" data-k="qty" value="${esc(c.qty)}"><button data-act="lnq" data-ctx="${ctx}" data-d="1">+</button></div></label>
+        <label class="lnl" style="flex:1">MRP each ₹<input class="lnin" type="number" min="0" inputmode="decimal" data-in="lnf" data-ctx="${ctx}" data-k="mrp" value="${esc(c.mrp??"")}" placeholder="MRP" autocomplete="off"></label></div>
+      <button class="trbtn lnaddbtn" data-act="lnadd" data-ctx="${ctx}"><span>Add part</span><span class="trarr">➡️</span></button></div>
+    ${F.lines.length?`<div class="clist"><div class="crow" style="background:var(--warnbg)"><b>Parts (${F.lines.length}) · ${F.lines.reduce((a,l)=>a+l.qty,0)} pcs</b></div>${F.lines.map((l,i)=>`<div class="crow"><span class="cn">${i+1}</span><span class="cmain" style="cursor:default"><span class="mono">${esc(isTempPn(l.pn)?"(no part no.)":showPn(l.pn))}</span><span class="cnm">${l.newPart?"🆕 Saved to stock list · ":""}${esc(l.name)}${l.mrp!==""&&l.mrp!=null?` · MRP ${rupee(l.mrp)}`:""}</span></span><b>× ${esc(l.qty)}</b><button class="cx" data-act="lnrm" data-ctx="${ctx}" data-i="${i}" aria-label="Remove">✕</button></div>`).join("")}</div>`:""}
+    ${F.err?`<p class="err" style="text-align:left;margin:0">${esc(F.err)}</p>`:""}
+    <button class="save-btn" data-act="lnreview" data-ctx="${ctx}" ${F.lines.length?"":"disabled"}>✓ Save ${esc(K.label)}${F.lines.length?` (${F.lines.length} part${F.lines.length===1?"":"s"})`:""}</button></div>`; }
+function lnReviewHTML(ctx){ const F=S.ln[ctx].form, K=LN_KIND[F.kind];
+  return `<div class="rvrev"><div class="rvrev-head"><span class="hint">Check before saving</span><b>${K.ico} ${esc(K.long)}</b>
+      <div class="rvrev-meta"><span>${K.party}: <b>${esc(F.party)}</b></span>${F.phone?`<span>📞 ${esc(F.phone)}</span>`:""}<span>${F.kind==="mpy"?"Given":"Received"} ${fmtD(F.date)}</span><span>Return by <b>${fmtD(addDays(F.date,K.days))}</b></span><span>⏰ Reminder ${fmtD(addDays(F.date,K.remind))}</span></div></div>
+    <div class="rvrev-list">${F.lines.map((l,i)=>`<div class="rvrev-row"><span class="rvrev-n">${i+1}</span><div class="rvrev-main"><span class="mono">${esc(isTempPn(l.pn)?"(no part no.)":showPn(l.pn))}</span><span class="rvrev-name">${esc(l.name)}</span>${l.mrp!==""&&l.mrp!=null?`<span class="hint">MRP ${rupee(l.mrp)} each</span>`:""}</div><div class="rvrev-q"><b>${esc(l.qty)}</b><span class="hint">qty</span></div></div>`).join("")}</div>
+    ${F.note?`<div class="rvrev-row" style="border-top:1px solid var(--line)">Reference: <b>${esc(F.note)}</b></div>`:""}</div>
+    ${F.err?`<p class="err" style="text-align:left;margin:0">${esc(F.err)}</p>`:""}
+    <button class="save-btn" data-act="lnsave" data-ctx="${ctx}">✓ Confirm &amp; save</button><button class="btn rvback" data-act="lnrevback" data-ctx="${ctx}">← Back to make changes</button>`; }
+
+/* ---------- view ---------- */
+function lnViewHTML(ctx){ const L=S.ln[ctx], x=lnById(L.view); if(!x) return `<p class="hint">Not available.</p>`;
+  const K=LN_KIND[x.kind], st=lnState(x), C=L.close, v=x.kind==="loan"?vendorById(x.vid):null, ph=x.kind==="mpy"?x.phone:(v&&v.phone)||"";
+  let h=`<div class="trhead"><div><span class="lnkind k-${x.kind}">${K.ico} ${esc(K.long)}</span><br><b class="mono" style="font-size:18px">${esc(x.no)}</b> <span class="lnst st-${st.k}">${esc(st.txt)}</span><br>
+    <span class="hint">by <b>${esc(x.by)}</b> · ${fmtDT(x.created)}</span></div></div>
+    <div class="clinfo"><div><span>${K.party}</span><b>${esc(x.party)}${ph?` · 📞 ${esc(ph)}`:""}</b></div><div><span>${x.kind==="mpy"?"Given on":"Received on"}</span><b>${fmtD(x.date)}</b></div>
+      <div><span>Return by</span><b>${fmtD(x.dueDate)}</b></div><div><span>Reminder</span><b>${fmtD(x.remindDate)}</b></div>${x.note?`<div><span>Reference</span><b>${esc(x.note)}</b></div>`:""}</div>
+    <div class="trlines">${x.lines.map((l,i)=>`<div class="trline"><span class="trn">${i+1}</span><div class="trli"><b class="mono">${esc(isTempPn(l.pn)?"(no part no.)":showPn(l.pn))}</b><span>${esc(l.name)}</span><span class="trmeta">Qty <b>${esc(l.qty)}</b>${l.mrp!==""&&l.mrp!=null?` · MRP ${rupee(l.mrp)} each`:""}</span></div></div>`).join("")}</div>
+    ${x.kind==="mpy"?`<div class="trshare"><a class="btn ok" href="${waLinkPhone(ph,lnText(x))}" target="_blank" rel="noopener">📤 WhatsApp reminder to customer</a><button class="btn" data-act="lncopy" data-ctx="${ctx}">📋 Copy text</button></div>`:""}`;
+  if(x.status==="open"){
+    if(C) h+=`<div class="resbox"><b>${C.how==="returned"?K.ret:K.bill}</b>
+      ${C.how==="billed"?`<label class="resl">${x.kind==="mpy"?"Our sale bill no.":"Vendor bill no."}<input class="${ctx==="phone"?"p-input":""}" data-in="lncl" data-ctx="${ctx}" data-k="bill" value="${esc(C.bill||"")}" autocomplete="off"></label>`:""}
+      <label class="resl">Note (optional)<input class="${ctx==="phone"?"p-input":""}" data-in="lncl" data-ctx="${ctx}" data-k="note" value="${esc(C.note||"")}" placeholder="${C.how==="returned"?"e.g. returned with Raju":"e.g. customer kept 1 pc"}" autocomplete="off"></label>
+      ${C.err?`<p class="err" style="text-align:left;margin:0">${esc(C.err)}</p>`:""}
+      <div class="npacts"><button class="btn ok" data-act="lnclok" data-ctx="${ctx}">✓ Save &amp; close</button><button class="btn" data-act="lnclx" data-ctx="${ctx}">Back</button></div></div>`;
+    else h+=(x.kind==="loan"?lnOrderHTML(ctx,x):"")+`<div class="lnacts"><button class="btn ok" data-act="lncl" data-ctx="${ctx}" data-h="returned">${K.ret}</button><button class="btn pri" data-act="lncl" data-ctx="${ctx}" data-h="billed">${K.bill}</button></div>
+      <button class="cbtn ${L.sure===x.id?"sure":""}" style="align-self:flex-start" data-act="lncancel" data-ctx="${ctx}">${L.sure===x.id?"Tap again to cancel (wrong entry)":"✕ Cancel entry"}</button>`;
+  } else h+=`<p class="lnclosed">${x.status==="cancelled"?"✕ Cancelled":"✓ "+esc(st.txt)} · ${fmtDT(x.closedAt)} by ${esc(x.closedBy||"")}${x.billNo?` · Bill <b>${esc(x.billNo)}</b>`:""}${x.closeNote?`<br>📝 ${esc(x.closeNote)}`:""}</p>`;
+  if(x.log&&x.log.length) h+=`<details class="lnlog"><summary>History (${x.log.length})</summary>${x.log.slice().reverse().map(g=>`<div class="hint">${fmtDT(g.t)} · ${esc(g.who||"")}: ${esc(g.what)}</div>`).join("")}</details>`;
+  return h; }
+
+/* ---------- customer list (for Maal parat yene) ---------- */
+const lnCustByName=n=>{ const k=norm(n); return k?S.customers.find(c=>norm(c.name)===k):null; };
+function lnCustSuggHTML(ctx){ const F=S.ln[ctx].form; if(!F||F.kind!=="mpy") return ""; const q=String(F.party||"").trim(), k=norm(q); if(q.length<2||F.custPicked===k) return "";
+  const m=S.customers.filter(c=>norm(c.name).includes(k)||String(c.phone||"").includes(q)).sort((a,b)=>(norm(a.name).startsWith(k)?0:1)-(norm(b.name).startsWith(k)?0:1)||a.name.localeCompare(b.name)).slice(0,6);
+  const exact=!!lnCustByName(q);
+  return m.map(c=>`<button data-act="lncustpick" data-ctx="${ctx}" data-id="${esc(c.id)}"><b style="font-family:inherit">${esc(c.name)}</b><span>${c.phone?"📞 "+esc(c.phone):"no mobile saved"}</span></button>`).join("")+
+    (exact?"":`<button class="lnaddnew" data-act="lncustadd" data-ctx="${ctx}">➕ Not in the list? Add <b style="font-family:inherit">${esc(q.toUpperCase())}</b> as a new customer</button>`); }
+async function lnCustSave(ctx,name,phone){ name=String(name||"").trim().toUpperCase(); if(!name) return null; let c=lnCustByName(name);
+  if(c){ if(phone&&!c.phone){ c.phone=phone; await saveMaster("customers"); } return c; }
+  c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),name,phone:String(phone||"").trim(),by:lnUser(ctx).name,created:new Date().toISOString()};
+  S.customers=[...S.customers,c]; await saveMaster("customers"); return c; }
+
+/* new part no. typed in a loan → saved to the stock list at once (stays even if the loan is cancelled) */
+async function lnSavePart(ctx,pn,name,mrp,kind){ if(itemByPn(pn)) return; const u=lnUser(ctx);
+  const np={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),pn,name,brand:"",cat:"",hsn:"",alt:[],mrp:mrp===""||mrp==null?null:Number(mrp),addedBy:u.name,by:u.name,byId:u.id,device:ctx==="phone"?"Phone":"Desktop",created:new Date().toISOString(),source:kind==="mpy"?"Maal parat yene":"Loan entry"};
+  try{ await saveNewPart(np); if(!S.items.some(i=>norm(i.pn)===norm(pn))){ S.newParts=[...S.newParts,np]; rebuildItems(); } (ctx==="phone"?ptoast:dtoast)(`${pn} saved to the stock list ✓`); }
+  catch(e){ (ctx==="phone"?ptoast:dtoast)(`Could not save ${pn} to the stock list – check the connection.`); } }
+/* ---------- order the loaned parts from another vendor ---------- */
+function lnOrderHTML(ctx,x){ const L=S.ln[ctx], O=L.ord&&L.ord.id===x.id?L.ord:null;
+  const done=(x.orders||[]).map(o=>`<div class="lnordone"><span>📄 PO <b class="mono">${esc(o.poNo||"")}</b> to <b>${esc(o.vendor)}</b> · ${o.n} part${o.n===1?"":"s"} · ${fmtDT(o.t)} by ${esc(o.by)}</span>${o.poNo&&o.items?`<span class="lnordsend"><a class="btn ok sm" href="${waLink(o.vid,poText(o.vid,o.items,o.poNo,o.by,o.date))}" target="_blank" rel="noopener">📤 Send PO on WhatsApp</a><button class="btn sm" data-act="lnpocopy" data-ctx="${ctx}" data-po="${esc(o.poNo)}">📋 Copy</button></span>`:""}</div>`).join("");
+  if(!O) return done+`<button class="btn lnordbtn" data-act="lnord" data-ctx="${ctx}">📄 Order from another vendor</button>`;
+  const v=vendorByName(O.vendor);
+  return done+`<div class="resbox lnordbox"><b>📄 Order these parts from another vendor</b>
+    <label class="lnl">Vendor<div class="dven ${v&&v.id!==x.vid?"ok":O.vendor?"bad":""}"><input class="lnin" data-combo="vendors" data-in="lnord" data-ctx="${ctx}" data-k="vendor" value="${esc(O.vendor)}" placeholder="Choose vendor ▾" autocomplete="off"></div></label>
+    ${x.lines.map((l,i)=>{ const r=O.rows[i]; return `<div class="lnordrow ${r.on?"":"off"}"><button class="lnck ${r.on?"on":""}" data-act="lnordck" data-ctx="${ctx}" data-i="${i}" aria-pressed="${r.on}">${r.on?"✓":""}</button>
+      <span class="lnordp"><span class="mono">${esc(isTempPn(l.pn)?"(no part no.)":showPn(l.pn))}</span><span class="cnm">${esc(l.name)}</span></span>
+      <span class="lnstep stepper sm"><button data-act="lnordq" data-ctx="${ctx}" data-i="${i}" data-d="-1">−</button><input type="number" min="1" inputmode="numeric" data-in="lnordq" data-ctx="${ctx}" data-i="${i}" value="${esc(r.qty)}"><button data-act="lnordq" data-ctx="${ctx}" data-i="${i}" data-d="1">+</button></span></div>`; }).join("")}
+    <button class="lnurg ${O.urgent?"on":""}" data-act="lnordurg" data-ctx="${ctx}">${O.urgent?"🔴 Urgent":"○ Mark urgent"}</button>
+    ${O.err?`<p class="err" style="text-align:left;margin:0">${esc(O.err)}</p>`:""}
+    <span class="hint">A PO no. is created and the parts are marked Ordered. Then tap Send PO on WhatsApp.</span>
+    <div class="npacts"><button class="btn ok" data-act="lnordok" data-ctx="${ctx}">📄 Create PO</button><button class="btn" data-act="lnordx" data-ctx="${ctx}">Cancel</button></div></div>`; }
+
+/* ---------- desktop ---------- */
+function lnDeskHTML(){ const D=S.ln.desk;
+  let h=`<div class="toolbar"><button class="btn pri" data-act="lnnew" data-ctx="desk" data-k="loan">📥 New Loan (from vendor)</button><button class="btn pri" data-act="lnnew" data-ctx="desk" data-k="mpy">📤 New Maal parat yene</button><span class="hint">Loan: return to vendor in 3 days (reminder day 2). Maal parat yene: customer returns in 2 days (reminder day 1).</span></div>`;
+  if(D.form) h+=`<div class="preview inl lndeskform"><div style="display:flex;justify-content:space-between;align-items:center"><b>New entry</b><button class="btn sm" data-act="lnformclose" data-ctx="desk">Close</button></div>${lnFormHTML("desk")}</div>`;
+  return h+lnListHTML("desk"); }
+function lnDeskRefresh(){ const a=document.activeElement; if(a&&a.closest&&a.closest(".lndeskform")&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; renderDeskBody(); }
+function lnModalHTML(){ return `<div class="modal-bg"><div class="modal" role="dialog" aria-label="Loan / Maal parat yene" style="width:min(720px,100%)"><div style="display:flex;justify-content:flex-end"><button class="btn sm" data-act="lnviewclose" data-ctx="desk">Close</button></div>${lnViewHTML("desk")}</div></div>`; }
+
+Object.assign(ACT,{
+  lngo(){ S.phone.menu=false; S.phone.screen="lnlist"; renderPhone(); },
+  lnremind(el){ const ctx=el.dataset.ctx; S.ln[ctx].filter="due"; if(ctx==="phone"){ S.phone.screen="lnlist"; renderPhone(); } else { S.desk.tab="loans"; renderDesk(); } },
+  lnback(){ const P=S.phone, F=S.ln.phone.form;
+    if(P.screen==="lnnew"&&F&&F.review){ F.review=false; return renderPhone(); }
+    if(P.screen==="lnview"&&S.ln.phone.close){ S.ln.phone.close=null; return renderPhone(); }
+    P.screen=P.screen==="lnlist"?"home":"lnlist"; S.ln.phone.view=null; renderPhone(); },
+  lnfilter(el){ const ctx=el.dataset.ctx; S.ln[ctx].filter=el.dataset.f; lnRender(ctx); },
+  lnnew(el){ const ctx=el.dataset.ctx, L=S.ln[ctx]; if(!L.form||!L.form.lines.length) L.form=newLnForm(el.dataset.k); else L.form.kind=el.dataset.k; L.form.review=false; if(ctx==="phone"){ S.phone.screen="lnnew"; renderPhone(); } else renderDeskBody(); },
+  lnresume(el){ S.phone.screen="lnnew"; renderPhone(); },
+  lnformclose(el){ S.ln[el.dataset.ctx].form=null; renderDeskBody(); },
+  lnkind(el){ const F=S.ln[el.dataset.ctx].form; if(F.kind!==el.dataset.k){ F.kind=el.dataset.k; F.party=""; F.vid=""; F.phone=""; F.err=""; } lnRender(el.dataset.ctx); },
+  lncustpick(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form, c=S.customers.find(x=>x.id===el.dataset.id); if(!c) return; F.party=c.name; if(c.phone) F.phone=c.phone; F.custPicked=norm(c.name); F.err=""; lnRender(ctx); },
+  async lncustadd(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; el.disabled=true;
+    try{ const c=await lnCustSave(ctx,F.party,F.phone); F.party=c.name; F.custPicked=norm(c.name); (ctx==="phone"?ptoast:dtoast)(`${c.name} added to customers ✓`); }catch(e){ F.err="Could not add the customer – check the connection."; }
+    lnRender(ctx); const i=document.querySelector(`[data-in="lnf"][data-ctx="${ctx}"][data-k="phone"]`); if(i&&!F.phone) i.focus(); },
+  lnnewpn(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; F.newPn=F.cur.pn; F.cur.pn=gtPn(F.cur.pn); F.newPn=F.cur.pn; F.err=""; lnRender(ctx); const n=document.querySelector(`[data-in="lnf"][data-ctx="${ctx}"][data-k="name"]`); if(n) n.focus(); },
+  lnpick(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form, it=itemByPn(el.dataset.pn); if(!it) return; F.cur.pn=it.pn; F.cur.name=it.name||""; if(it.mrp!=null&&it.mrp!=="") F.cur.mrp=it.mrp; F.picked=it.pn; F.err=""; lnRender(ctx); },
+  lnq(el){ const ctx=el.dataset.ctx, c=S.ln[ctx].form.cur; c.qty=Math.max(1,(Math.floor(Number(c.qty))||1)+Number(el.dataset.d)); const i=document.querySelector(`[data-in="lnf"][data-ctx="${ctx}"][data-k="qty"]`); if(i) i.value=c.qty; },
+  lnadd(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form, c=F.cur; const raw=String(c.pn||"").trim(), it0=norm(raw)?itemByPn(gtPn(raw)):null, isPn=!!it0||/\d/.test(raw)||(F.newPn&&norm(F.newPn)===norm(gtPn(raw))), pn=isPn?gtPn(raw):"", it=it0, name=String(c.name||(it&&it.name)||(!isPn?raw:"")||"").trim(), qty=Math.floor(Number(c.qty));
+    if(!pn&&!name){ F.err="Enter the part number or the part name."; return lnRender(ctx); }
+    if(!(qty>=1)){ F.err="Qty must be 1 or more."; return lnRender(ctx); }
+    if(F.newPn&&pn&&!it&&!name){ F.err="Type the part name for the new part no."; return lnRender(ctx); }
+    const mrp=c.mrp===""||c.mrp==null?(it&&it.mrp!=null&&it.mrp!==""?Number(it.mrp):""):Number(c.mrp);
+    F.lines.push({pn:pn||newTempPn(), name:(name||pn).toUpperCase(), qty, mrp, ...(pn&&!it?{newPart:true}:{})});
+    if(pn&&!it) lnSavePart(ctx,pn,(name||pn).toUpperCase(),mrp,F.kind);
+    F.cur={pn:"",name:"",qty:1,mrp:""}; F.picked=null; F.newPn=null; F.err=""; lnRender(ctx);
+    const i=document.querySelector(`[data-in="lnf"][data-ctx="${ctx}"][data-k="pn"]`); if(i) i.focus(); },
+  lnrm(el){ const ctx=el.dataset.ctx; S.ln[ctx].form.lines.splice(Number(el.dataset.i),1); lnRender(ctx); },
+  lnreview(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; if(!F) return;
+    if(F.kind==="loan"){ const v=vendorByName(F.party); if(!v){ F.err="Choose the vendor from the list (▾)."; return lnRender(ctx); } F.vid=v.id; F.party=v.name; }
+    else if(!String(F.party).trim()){ F.err="Enter the customer / mechanic name."; return lnRender(ctx); }
+    if(!F.date){ F.err="Choose the date."; return lnRender(ctx); }
+    if(!F.lines.length){ F.err="Add at least one part."; return lnRender(ctx); }
+    if(String(F.cur.pn||F.cur.name).trim()){ F.err=`"${String(F.cur.pn||F.cur.name).trim()}" is typed but not added – tap "Add part" first, or clear it.`; return lnRender(ctx); }
+    F.err=""; F.review=true; lnRender(ctx); },
+  lnrevback(el){ const F=S.ln[el.dataset.ctx].form; F.review=false; lnRender(el.dataset.ctx); },
+  async lnsave(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form, K=LN_KIND[F.kind]; el.disabled=true;
+    try{ if(F.kind==="mpy"){ try{ await lnCustSave(ctx,F.party,F.phone); }catch(e){} }
+      const n=await nextNumber(F.kind==="loan"?"ln":"mp"), u=lnUser(ctx), now=new Date().toISOString();
+      const x={id:"ln"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), kind:F.kind, no:`${K.prefix}${fyLabel()}/${String(n).padStart(5,"0")}`, party:String(F.party).trim().toUpperCase(), vid:F.vid||"", phone:String(F.phone||"").trim(),
+        date:F.date, dueDate:addDays(F.date,K.days), remindDate:addDays(F.date,K.remind), note:String(F.note||"").trim(), lines:F.lines, by:u.name, byId:u.id, created:now, status:"open", log:[{t:now,who:u.name,dev:ctx,what:"Created"}]};
+      await saveLoan(x); const L=S.ln[ctx]; L.form=null; L.view=x.id; L.close=null;
+      if(ctx==="phone"){ S.phone.screen="lnview"; renderPhone(); ptoast(`${x.no} saved ✓ Reminder on ${fmtD(x.remindDate)}`); } else { renderDeskBody(); renderModal(); dtoast(`${x.no} saved ✓`); }
+    }catch(e){ el.disabled=false; F.err="Could not save."+(typeof errDetail==="function"?errDetail(e):""); lnRender(ctx); } },
+  lnview(el){ const ctx=el.dataset.ctx, L=S.ln[ctx]; L.view=el.dataset.id; L.close=null; L.sure=null; L.ord=null; if(ctx==="phone"){ S.phone.screen="lnview"; renderPhone(); } else renderModal(); },
+  lnviewclose(){ const L=S.ln.desk; L.view=null; L.close=null; renderModal(); },
+  lncl(el){ const L=S.ln[el.dataset.ctx]; L.close={how:el.dataset.h,bill:"",note:"",err:""}; lnRender(el.dataset.ctx); },
+  lnclx(el){ S.ln[el.dataset.ctx].close=null; lnRender(el.dataset.ctx); },
+  async lnclok(el){ const ctx=el.dataset.ctx, L=S.ln[ctx], C=L.close, x0=lnById(L.view); if(!x0||!C) return; const K=LN_KIND[x0.kind];
+    if(C.how==="billed"&&!String(C.bill||"").trim()){ C.err="Enter the bill no."; return lnRender(ctx); }
+    el.disabled=true; const x=clone(x0), u=lnUser(ctx); x.status=C.how; x.closedAt=new Date().toISOString(); x.closedBy=u.name; x.billNo=C.how==="billed"?String(C.bill).trim():""; x.closeNote=String(C.note||"").trim();
+    lnLog(x,ctx,(C.how==="returned"?K.retS:K.billS+` (bill ${x.billNo})`)+(x.closeNote?` – ${x.closeNote}`:"")); L.close=null;
+    try{ await saveLoan(x); (ctx==="phone"?ptoast:dtoast)(`${x.no} closed ✓`); lnRender(ctx); }catch(e){ el.disabled=false; L.close=C; C.err="Could not save."; lnRender(ctx); } },
+  async lncancel(el){ const ctx=el.dataset.ctx, L=S.ln[ctx], x0=lnById(L.view); if(!x0) return; if(L.sure!==x0.id){ L.sure=x0.id; return lnRender(ctx); }
+    const x=clone(x0); x.status="cancelled"; x.closedAt=new Date().toISOString(); x.closedBy=lnUser(ctx).name; lnLog(x,ctx,"Cancelled"); L.sure=null; await saveLoan(x); lnRender(ctx); },
+  lnord(el){ const ctx=el.dataset.ctx, L=S.ln[ctx], x=lnById(L.view); if(!x) return; L.ord={id:x.id,vendor:"",urgent:false,err:"",rows:x.lines.map(l=>({on:true,qty:l.qty}))}; lnRender(ctx);
+    setTimeout(()=>{ const i=document.querySelector(`[data-in="lnord"][data-ctx="${ctx}"]`); if(i){ i.focus(); i.scrollIntoView({block:"center",behavior:"smooth"}); } },50); },
+  lnordx(el){ S.ln[el.dataset.ctx].ord=null; lnRender(el.dataset.ctx); },
+  lnordck(el){ const O=S.ln[el.dataset.ctx].ord, r=O.rows[Number(el.dataset.i)]; r.on=!r.on; O.err=""; lnRender(el.dataset.ctx); },
+  lnordq(el){ const ctx=el.dataset.ctx, O=S.ln[ctx].ord, i=Number(el.dataset.i), r=O.rows[i]; r.qty=Math.max(1,(Math.floor(Number(r.qty))||1)+Number(el.dataset.d)); const n=document.querySelector(`[data-in="lnordq"][data-ctx="${ctx}"][data-i="${i}"]`); if(n) n.value=r.qty; },
+  lnordurg(el){ const O=S.ln[el.dataset.ctx].ord; O.urgent=!O.urgent; lnRender(el.dataset.ctx); },
+  async lnordok(el){ const ctx=el.dataset.ctx, L=S.ln[ctx], O=L.ord, x0=lnById(L.view); if(!O||!x0) return;
+    const v=vendorByName(O.vendor); if(!v){ O.err="Choose the vendor from the list (▾)."; return lnRender(ctx); }
+    if(v.id===x0.vid){ O.err=`${v.name} is the vendor who lent these parts – choose another vendor.`; return lnRender(ctx); }
+    const pick=x0.lines.map((l,i)=>({l,r:O.rows[i]})).filter(p=>p.r.on&&Math.floor(Number(p.r.qty))>=1); if(!pick.length){ O.err="Tick at least one part."; return lnRender(ctx); }
+    el.disabled=true; const u=lnUser(ctx), dev=ctx==="phone"?"Phone":"Desktop", now=new Date().toISOString();
+    try{ const poNo=await nextPoNo(), items=[];
+      for(const {l,r} of pick){ const it=itemByPn(l.pn), q=Math.floor(Number(r.qty)), id=newId();
+        await writeOrder({id,pn:l.pn,name:l.name,brand:(it&&it.brand)||"",mrp:l.mrp!==""&&l.mrp!=null?Number(l.mrp):(it&&it.mrp!=null&&it.mrp!==""?Number(it.mrp):null),qty:q,vendorId:v.id,vendorName:v.name,rate:null,customer:"",urgent:!!O.urgent,note:`Against loan ${x0.no} from ${x0.party}`,status:"Ordered",poNo,by:u.name,byId:u.id,device:dev,created:now,updated:now,updatedBy:u.name,
+          log:[{t:now,who:u.name,dev,what:`Created from loan ${x0.no} (${x0.party}): ${l.pn} × ${q} → PO ${poNo} to ${v.name}`}]});
+        items.push({orderId:id,pn:l.pn,name:l.name,qty:q}); }
+      await savePo({id:poDocId(poNo),poNo,fy:fyLabel(),vendorId:v.id,vendorName:v.name,items,by:u.name,device:dev,date:today(),created:now,loanNo:x0.no});
+      const x=clone(x0); x.orders=[...(x.orders||[]),{vendor:v.name,vid:v.id,n:pick.length,t:now,by:u.name,poNo,items,date:today()}]; lnLog(x,ctx,`PO ${poNo} to ${v.name} for ${pick.length} part${pick.length===1?"":"s"}`); await saveLoan(x);
+      L.ord=null; lnRender(ctx); (ctx==="phone"?ptoast:dtoast)(`PO ${poNo} created ✓ Tap Send PO on WhatsApp`);
+    }catch(e){ el.disabled=false; O.err="Could not place the order. Check the connection and try again."; lnRender(ctx); } },
+  async lnpocopy(el){ const x=lnById(S.ln[el.dataset.ctx].view), o=x&&(x.orders||[]).find(y=>y.poNo===el.dataset.po); if(!o) return; const f=el.dataset.ctx==="phone"?ptoast:dtoast;
+    try{ await navigator.clipboard.writeText(poText(o.vid,o.items,o.poNo,o.by,o.date)); f("Copied ✓ Paste it in WhatsApp"); }catch(e){ f("Copy not allowed here – use Send PO on WhatsApp."); } },
+  async lncopy(el){ const x=lnById(S.ln[el.dataset.ctx].view); if(!x) return; try{ await navigator.clipboard.writeText(lnText(x)); (el.dataset.ctx==="phone"?ptoast:dtoast)("Copied ✓"); }catch(e){ (el.dataset.ctx==="phone"?ptoast:dtoast)("Copy not allowed here – use WhatsApp."); } }
+});
+Object.assign(IN,{
+  lnf(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; if(!F) return; const k=el.dataset.k; if(k==="qty") F.cur.qty=el.value; else if(k==="pn"||k==="name"||k==="mrp") F.cur[k]=el.value; else F[k]=el.value; F.err="";
+    if(k==="pn"){ const b=document.getElementById("lnsug-"+ctx); if(b) b.innerHTML=lnSuggHTML(ctx); }
+    if(k==="party"&&F.kind==="mpy"){ F.custPicked=null; const b=document.getElementById("lncust-"+ctx); if(b) b.innerHTML=lnCustSuggHTML(ctx); const w=el.closest(".dven"); if(w) w.classList.toggle("ok",!!lnCustByName(el.value)); }
+    if(k==="party"&&F.kind==="loan"){ const w=el.closest(".dven"); if(w){ const ok=!!vendorByName(el.value); w.classList.toggle("ok",ok); w.classList.toggle("bad",!ok&&!!el.value.trim()); } } },
+  lncl(el){ const C=S.ln[el.dataset.ctx].close; if(C){ C[el.dataset.k]=el.value; C.err=""; } },
+  lnord(el){ const O=S.ln[el.dataset.ctx].ord; if(!O) return; O.vendor=el.value; O.err=""; const w=el.closest(".dven"); if(w){ const v=vendorByName(el.value), x=lnById(S.ln[el.dataset.ctx].view); const ok=!!v&&(!x||v.id!==x.vid); w.classList.toggle("ok",ok); w.classList.toggle("bad",!ok&&!!el.value.trim()); } },
+  lnordq(el){ const O=S.ln[el.dataset.ctx].ord; if(O) O.rows[Number(el.dataset.i)].qty=el.value; },
+  lnq(el){ const ctx=el.dataset.ctx, L=S.ln[ctx]; L.q=el.value; const b=document.getElementById("lnlist-"+ctx); if(b) b.innerHTML=lnCardsHTML(ctx,lnFiltered(ctx)); }
+});
+Object.assign(CH,{ lnf(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; if(!F) return; F[el.dataset.k]=el.value; lnRender(ctx); } });
+</script>
 </body>
 </html>
