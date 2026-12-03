@@ -144,6 +144,26 @@ tr.pend td{background:var(--warnbg)}
 .lnacts{display:flex;gap:8px;flex-wrap:wrap} .lnacts .btn{flex:1 1 200px;padding:12px;font-weight:700;white-space:normal;text-align:center}
 .lnclosed{padding:10px 12px;border-radius:10px;background:var(--okbg);margin:0} .lnlog summary{cursor:pointer;font-weight:600;margin-top:6px}
 .lndeskform .lnform{max-width:640px}
+.nmimg{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.imgbtn{position:relative;flex:0 0 auto;border:1.5px solid var(--info);background:var(--info);color:#fff;border-radius:7px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap} .imgbtn:hover{filter:brightness(1.1)}
+.imgbtn.att{background:var(--panel);color:var(--muted);border:1.5px dashed var(--line);font-weight:600} .imgbtn.att:hover{border-color:var(--info);color:var(--info)}
+.imgbtn.att input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.pimgbox{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.pslist{display:flex;flex-direction:column;gap:8px}
+.pscard{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
+.psmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px} .psmain b{font-size:15px}
+.psacts{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:0 0 auto}
+.psord{border:0;background:var(--brand);color:#fff;border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
+.phimg{position:absolute;inset:0;z-index:60;background:#111;display:flex;flex-direction:column;color:#fff;border-radius:inherit;overflow:hidden}
+.phimg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:34px 14px 8px;font-size:14px}
+.phimg-top button{border:0;background:rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;flex:0 0 auto}
+.phimg-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:6px} .phimg-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.phimg-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 18px;font-size:12px;color:#ccc}
+.phimg-rep{position:relative;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.phimg-rep input{position:absolute;inset:0;opacity:0}
+.hasimg{font-size:12px} #phone{position:relative}
+.imgmodal{width:min(900px,100%)} .imgstage{display:flex;align-items:center;justify-content:center;min-height:200px;max-height:70vh;background:#f2f3f5;border-radius:10px;overflow:hidden;margin:10px 0}
+.imgstage img{max-width:100%;max-height:70vh;object-fit:contain}
 .phwrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .phinline{margin-top:6px;border:2px solid var(--accent);border-radius:12px;padding:12px;background:var(--panel)}
 .phhead{font-size:15px} .phhead b{font-size:18px;margin-right:6px}
@@ -792,9 +812,9 @@ const t = k => (T[S.phone.lang]||T.en)[k] ?? T.en[k] ?? k;
 /* ---------- state ---------- */
 const emptyForm = () => ({pn:"",item:null,vendor:"",qty:1,rate:"",customer:"",urgent:false,note:"",sort:"recent",editId:null,lines:[]});
 const S = {
-  claims:[], drafts:[], transfers:[], loans:[], customers:[], godowns:[], groups:[], cats:[], items:[], stockItems:[], newParts:[], empReqs:[], pos:[], history:[], vendors:[], employees:[], orders:{},
+  claims:[], drafts:[], transfers:[], loans:[], customers:[], partimgs:[], godowns:[], groups:[], cats:[], items:[], stockItems:[], newParts:[], empReqs:[], pos:[], history:[], vendors:[], employees:[], orders:{},
   chunkIds:{stock:[],hist:[]}, chunks:{stock:{},hist:{}},
-  loaded:{stock:false,hist:false,vendors:false,employees:false,orders:false,newparts:false,empreq:false,pos:false,groups:false,cats:false,drafts:false,claims:false,godowns:false,transfers:false,loans:false,customers:false},
+  loaded:{stock:false,hist:false,vendors:false,employees:false,orders:false,newparts:false,empreq:false,pos:false,groups:false,cats:false,drafts:false,claims:false,godowns:false,transfers:false,loans:false,customers:false,partimgs:false},
   db:null, mode:"connecting", lastSync:null, prevUpd:{}, flash:{},
   phone:{user:null,screen:"login",pinFor:null,pin:"",pinErr:false,lang:"en",offline:false,queue:[],frozen:null,form:emptyForm(),last:null,toast:null},
   desk:{tab:"book",userId:"",pendingOnly:false,filters:{vendor:"",status:"",emp:"",from:"",to:"",urgent:false,issues:false,q:""},form:null,groupStatus:"Pending",stockQ:"",stockAdd:null,stockEdit:null,importPrev:null,histPrev:null,vendEdit:null,vendAdd:null,empAdd:null,confirmClear:false,copyText:null},
@@ -827,7 +847,7 @@ function altParts(item){
 function itemCardHTML(ctx,f){
   const L = ctx==="phone" ? t : (k=>T.en[k]);
   const it=itemByPn(f.item.pn)||f.item; const alts=Array.isArray(it.alt)?it.alt:[]; const ap=altParts(it);
-  let h=`<div class="itemcard"><span><span class="mono">${esc(showPn(f.item.pn))}</span><br>${esc(showName(f.item.name))}${f.item.brand?" · "+esc(f.item.brand):""}${it.mrp!=null&&it.mrp!==""?" · MRP "+rupee(it.mrp):""}${ctx==="desk"&&it._pending?` <span class="gstp">To complete: ${esc(missingOf(it).join(", "))}</span>`:""}${alts.length?`<br><span class="hint">Alt. nos: <span class="mono">${esc(alts.join(", "))}</span></span>`:""}<br>${lastOrderHTML(it)}</span><span style="margin-left:auto;display:flex;flex-direction:column;gap:4px">${ctx==="desk"&&!it.isNew?`<button class="chg" style="margin-left:0" data-act="pedit" data-pn="${esc(it.pn)}">Edit part</button>`:""}<button class="chg" style="margin-left:0" data-act="iclear" data-ctx="${ctx}">${esc(L("change"))}</button></span></div>`;
+  let h=`<div class="itemcard"><span><span class="mono">${esc(showPn(f.item.pn))}</span><br>${esc(showName(f.item.name))}${f.item.brand?" · "+esc(f.item.brand):""}${it.mrp!=null&&it.mrp!==""?" · MRP "+rupee(it.mrp):""}${ctx==="desk"&&it._pending?` <span class="gstp">To complete: ${esc(missingOf(it).join(", "))}</span>`:""}${alts.length?`<br><span class="hint">Alt. nos: <span class="mono">${esc(alts.join(", "))}</span></span>`:""}<br>${lastOrderHTML(it)}</span><span style="margin-left:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch">${it.isNew?"":imgBtnHTML(ctx,f.item.pn)}${ctx==="desk"&&!it.isNew?`<button class="chg" style="margin-left:0" data-act="pedit" data-pn="${esc(it.pn)}">Edit part</button>`:""}<button class="chg" style="margin-left:0" data-act="iclear" data-ctx="${ctx}">${esc(L("change"))}</button></span></div>`;
   if(ap.length) h+=`<div class="altbox"><b>Alternate parts in stock list</b>${ap.slice(0,6).map(a=>`<button data-act="ipick" data-ctx="${ctx}" data-pn="${esc(a.pn)}"><span><span class="mono">${esc(a.pn)}</span> · ${esc(a.name)}${a.brand?" · "+esc(a.brand):""}${a.mrp!=null&&a.mrp!==""?" · MRP "+rupee(a.mrp):""}</span><span class="use">Use this</span></button>`).join("")}</div>`;
   return h;
 }
@@ -915,7 +935,7 @@ async function initDb(){
       done(); onData();
     }, handleErr);
   }
-  for(const name of ["vendors","employees","groups","cats","godowns","customers"]){
+  for(const name of ["vendors","employees","groups","cats","godowns","customers","partimgs"]){
     db.doc(`master/${name}`).onSnapshot(s=>{
       const d=s.exists?s.data():null; S[name]=d&&Array.isArray(d.list)?d.list:[];
       if(!s.metadata.fromCache || S[name].length) S.loaded[name]=true;
@@ -1206,7 +1226,7 @@ function suggHTML(ctx, f){
   if(!S.items.length) return `<p class="hint">${esc(L("noItems"))}</p>`;
   if(norm(f.pn).length<2) return "";
   const m=matchItems(f.pn,5);
-  let h=`<div class="sugg">`+m.map(x=>`<button data-act="ipick" data-ctx="${ctx}" data-pn="${esc(x.it.pn)}"><b>${esc(x.it.pn)}${viaTxt(x)}</b><span>${esc(x.it.name)}${x.it.brand?" · "+esc(x.it.brand):""}</span>${lastOrderHTML(x.it)}</button>`).join("");
+  let h=`<div class="sugg">`+m.map(x=>`<button data-act="ipick" data-ctx="${ctx}" data-pn="${esc(x.it.pn)}"><b>${esc(x.it.pn)}${viaTxt(x)}${partImg(x.it.pn)?` <span class="hasimg" title="Has photo">🖼</span>`:""}</b><span>${esc(x.it.name)}${x.it.brand?" · "+esc(x.it.brand):""}</span>${lastOrderHTML(x.it)}</button>`).join("");
   if(!m.length || norm(m[0].it.pn)!==norm(f.pn)) h+=`<button class="newpart" data-act="inew" data-ctx="${ctx}"><span>${m.length?"":esc(L("notFound"))+" "}${esc(L("useNew"))}: <b>${esc(gtPn(f.pn))}</b></span></button>`;
   return h+`</div>`;
 }
@@ -1579,6 +1599,9 @@ function renderPhone(){
     head=`<div class="p-head"><button class="back" data-act="trback">${esc(t("back"))}</button><b>${ttl}</b></div>`;
     body= P.screen==="trlist" ? `<button class="big-btn bb-tr" data-act="trnew" data-ctx="phone">➕ New transfer${S.tr.phone.form&&S.tr.phone.form.lines.length?` (${S.tr.phone.form.lines.length} parts not yet created)`:""}</button>${trListHTML("phone")}`
         : P.screen==="trnew" ? (S.tr.phone.form?trFormHTML("phone"):"") : trViewHTML("phone");
+  } else if(P.screen==="pstock"){
+    head=`<div class="p-head"><button class="back" data-act="psback">${esc(t("back"))}</button><b>Stock items</b></div>`;
+    body=psHTML();
   } else if(/^ln(list|new|view)$/.test(P.screen) && typeof lnListHTML==="function"){
     const L=S.ln.phone, ttl=P.screen==="lnlist"?"Loan / Maal parat yene":P.screen==="lnnew"?(L.form&&L.form.kind==="mpy"?"New Maal parat yene":"New Loan (from vendor)"):(lnById(L.view)||{}).no||"Entry";
     head=`<div class="p-head"><button class="back" data-act="lnback">${esc(t("back"))}</button><b>${esc(ttl)}</b></div>`;
@@ -1598,7 +1621,7 @@ function renderPhone(){
     head=`<div class="p-head"><button class="back" data-act="sclose">${esc(t("back"))}</button><b>${esc(t("scan").replace("📷 ",""))}</b></div>`;
     body=scanHTML("phone");
   }
-  el.innerHTML = sbar+head+`<div class="p-body">${body}</div>`+(P.user&&P.menu?drawerHTML():"")+(P.toast?`<div class="toast" role="status">${esc(P.toast)}</div>`:"");
+  el.innerHTML = sbar+head+`<div class="p-body">${body}</div>`+(P.user&&P.menu?drawerHTML():"")+(P.user&&P.imgView?phImgViewHTML():"")+(P.toast?`<div class="toast" role="status">${esc(P.toast)}</div>`:"");
   el.dataset.s = P.user?P.screen:"login";
   const nb=el.querySelector(".p-body"); if(nb && prevScreen===el.dataset.s) nb.scrollTop=st;
   applyGSearch(el);
@@ -1637,6 +1660,7 @@ function drawerHTML(){
   return `<div class="drawer-bg" data-act="pmenuclose"></div><nav class="drawer" aria-label="Menu">
     <div class="drhead"><b>${esc(P.user.name)}</b><span class="hint">New India Motors · Order Book</span></div>
     ${it(`data-act="pgodraftsmenu"`,"📝","Unplaced orders","Not placed + pending (PO not sent)",nd?`<span class="drbadge">${nd}</span>`:"")}
+    ${it(`data-act="psgo"`,"📦","Stock items","Search parts · photos · MRP",`<span class="drbadge">${S.items.length}</span>`)}
     ${it(`data-act="pgo" data-s="addpart"`,"🆕","Add New Part","Part not in the stock list")}
     ${it(`data-act="isgo"`,"⚠️","Short &amp; damaged","Short, damaged or wrong parts",openIssues().length?`<span class="drbadge" style="background:var(--bad);color:#fff">${openIssues().length}</span>`:"")}
     ${it(`data-act="chgo"`,"📄","On challan","Goods received without invoice",(()=>{ const n=liveOrders().filter(o=>o.onChallan).length; return n?`<span class="drbadge" style="background:#ffd43b">${n}</span>`:""; })())}
@@ -1930,9 +1954,67 @@ function renderStockTable(){
   el.innerHTML=`<div class="tbl-wrap"><table class="inl"><thead><tr><th>Part no.</th><th>Item name</th><th>Alternate nos.</th><th>Group / make</th><th>Category</th><th class="num">MRP</th><th class="num">GST %</th><th>HSN</th><th class="num">Vendors</th><th></th></tr></thead><tbody>${shown.map(i=>{
     const ed=D.stockEdit&&D.stockEdit.key===norm(i.pn);
     if(ed){ const e=D.stockEdit; return `<tr><td><input class="mono" data-in="se-pn" value="${esc(e.pn)}" aria-label="Part no."></td><td><input data-in="se-name" value="${esc(e.name)}" aria-label="Item name"></td><td><input class="mono" data-in="se-alt" value="${esc(e.alt)}" placeholder="e.g. JC8017A, P4300902" aria-label="Alternate numbers"></td><td><input data-in="se-brand" value="${esc(e.brand)}" aria-label="Brand"></td><td><input data-in="se-cat" value="${esc(e.cat)}" aria-label="Category"></td><td><input type="number" min="0" data-in="se-mrp" value="${esc(e.mrp)}" aria-label="MRP" style="width:90px"></td><td><input type="number" min="0" data-in="se-gst" value="${esc(e.gst)}" aria-label="GST %" style="width:70px"></td><td><input data-in="se-hsn" value="${esc(e.hsn)}" aria-label="HSN code" style="width:90px"></td><td></td><td class="nowrap"><button class="btn sm ok" data-act="sesave">${e.pending?"Save":"Save"}</button> <button class="btn sm" data-act="secancel">Cancel</button> <button class="btn sm danger" data-act="sedel">Remove</button></td></tr>`; }
-    return `<tr class="${i._pending?"pend":""}"><td class="mono nowrap">${esc(showPn(i.pn))}${i._pending?`<br><span class="gstp">Missing: ${esc(missingOf(i).join(", "))}</span>`:""}</td><td>${esc(showName(i.name))}${i._pending?`<br><span class="hint">Added by ${esc(i.addedBy||"")} on ${esc((i.device||"").toLowerCase())}, ${fmtDT(i.created)}</span>`:""}</td><td class="mono hint">${esc((i.alt||[]).join(", "))}</td><td>${esc(i.brand||"")}</td><td>${esc(i.cat||"")}</td><td class="num">${i.mrp!=null&&i.mrp!==""?rupee(i.mrp):"—"}</td><td class="num">${i.gst!=null&&i.gst!==""?esc(i.gst)+"%":"—"}</td><td class="mono">${esc(i.hsn||"—")}</td><td class="num">${vendorStats(i.pn).length}</td><td class="nowrap"><button class="btn sm phbtn" data-act="phist" data-pn="${esc(i.pn)}" title="Order, receipt, claim and loan history">📜 History</button> <button class="btn sm ${i._pending?"pri":""}" data-act="sedit" data-pn="${esc(i.pn)}">${i._pending?"Complete":"Edit"}</button></td></tr>`;
+    return `<tr class="${i._pending?"pend":""}"><td class="mono nowrap">${esc(showPn(i.pn))}${i._pending?`<br><span class="gstp">Missing: ${esc(missingOf(i).join(", "))}</span>`:""}</td><td><div class="nmimg"><span>${esc(showName(i.name))}</span>${isTempPn(i.pn)?"":partImg(i.pn)?`<button class="imgbtn" data-act="imgopen" data-pn="${esc(i.pn)}" title="Open image">🖼 Open image</button>`:S.desk.imgBusy===norm(i.pn)?`<span class="imgbtn att">Saving…</span>`:`<label class="imgbtn att" title="Attach a photo of this part">📎 Attach image<input type="file" accept="image/*" data-ch="imgfile" data-pn="${esc(i.pn)}" aria-label="Attach image"></label>`}</div>${i._pending?`<span class="hint">Added by ${esc(i.addedBy||"")} on ${esc((i.device||"").toLowerCase())}, ${fmtDT(i.created)}</span>`:""}</td><td class="mono hint">${esc((i.alt||[]).join(", "))}</td><td>${esc(i.brand||"")}</td><td>${esc(i.cat||"")}</td><td class="num">${i.mrp!=null&&i.mrp!==""?rupee(i.mrp):"—"}</td><td class="num">${i.gst!=null&&i.gst!==""?esc(i.gst)+"%":"—"}</td><td class="mono">${esc(i.hsn||"—")}</td><td class="num">${vendorStats(i.pn).length}</td><td class="nowrap"><button class="btn sm phbtn" data-act="phist" data-pn="${esc(i.pn)}" title="Order, receipt, claim and loan history">📜 History</button> <button class="btn sm ${i._pending?"pri":""}" data-act="sedit" data-pn="${esc(i.pn)}">${i._pending?"Complete":"Edit"}</button></td></tr>`;
   }).join("")}</tbody></table></div><p class="hint">${list.length} item${list.length===1?"":"s"}${list.length>shown.length?`, showing the first ${shown.length}. Search to narrow down`:""}.</p>`+(q&&list.length===1&&!D.stockEdit?`<div class="phinline">${partHistHTML(list[0].pn)}</div>`:"");
 }
+/* ---------- part images ---------- */
+const partImg=pn=>{ const k=norm(pn); return (S.partimgs||[]).find(x=>x.key===k)||null; };
+async function shrinkSmall(file){ const url=URL.createObjectURL(file);
+  try{ const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    let max=1000, q=.78, data="";
+    for(let t=0;t<5;t++){ const sc=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+      const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); data=c.toDataURL("image/jpeg",q); if(data.length<350000) break; max=Math.round(max*.8); q=Math.max(.55,q-.07); }
+    return data; } finally { URL.revokeObjectURL(url); } }
+async function savePartImg(pn,data,ctx){ const k=norm(pn), id="img_"+k.replace(/[^A-Z0-9]/g,"_"), u=ctx==="phone"?(S.phone.user||{name:"Phone"}):deskUser(), t=new Date().toISOString();
+  const doc={id,pn,data,by:u.name,t};
+  if(S.db) await S.db.doc(`partimg/${id}`).set(doc); else { S._imgs=S._imgs||{}; S._imgs[id]=doc; }
+  S.partimgs=[...(S.partimgs||[]).filter(x=>x.key!==k),{key:k,pn,id,by:u.name,t}]; await saveMaster("partimgs"); }
+async function removePartImg(pn){ const im=partImg(pn); if(!im) return; if(S.db) await S.db.doc(`partimg/${im.id}`).delete(); else if(S._imgs) delete S._imgs[im.id];
+  S.partimgs=S.partimgs.filter(x=>x.key!==im.key); await saveMaster("partimgs"); }
+async function loadPartImg(pn){ const im=partImg(pn); if(!im) return null; S._imgCache=S._imgCache||{}; if(S._imgCache[im.id+im.t]) return S._imgCache[im.id+im.t];
+  let d=null; if(S.db){ const snap=await S.db.doc(`partimg/${im.id}`).get(); d=snap.exists?snap.data().data:null; } else d=S._imgs&&S._imgs[im.id]?S._imgs[im.id].data:null;
+  if(d) S._imgCache[im.id+im.t]=d; return d; }
+function partImgEditHTML(pn){ const im=partImg(pn), st=S.desk.imgBusy===norm(pn);
+  return `<div class="pimgbox"><b>🖼 Part image</b>${im?`<span class="hint">Attached by ${esc(im.by||"")} · ${fmtDT(im.t)}</span>`:`<span class="hint">No image yet.</span>`}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${im?`<button class="btn sm" data-act="imgopen" data-pn="${esc(pn)}">🖼 Open image</button>`:""}
+      <label class="btn sm ${im?"":"pri"}" style="position:relative">${st?"Saving…":im?"🔁 Replace image":"📎 Attach image"}<input type="file" accept="image/*" data-ch="imgfile" data-pn="${esc(pn)}" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Attach image"></label>
+      ${im?`<button class="btn sm danger" data-act="imgdel" data-pn="${esc(pn)}">${S.desk.imgDel===norm(pn)?"Click again to remove":"✕ Remove image"}</button>`:""}</div></div>`; }
+/* button shown next to a part: open photo, or add one */
+function imgBtnHTML(ctx,pn){ if(!pn||isTempPn(pn)) return ""; const k=norm(pn);
+  if(partImg(pn)) return `<button class="imgbtn" data-act="imgopen" data-ctx="${ctx}" data-pn="${esc(pn)}">🖼 Photo</button>`;
+  if((ctx==="phone"?S.phone.imgBusy:S.desk.imgBusy)===k) return `<span class="imgbtn att">Saving…</span>`;
+  return `<label class="imgbtn att">${ctx==="phone"?"📷 Add photo":"📎 Attach image"}<input type="file" accept="image/*" data-ch="imgfile" data-ctx="${ctx}" data-pn="${esc(pn)}" aria-label="Add photo"></label>`; }
+function phImgViewHTML(){ const V=S.phone.imgView, it=itemByPn(V.pn)||{pn:V.pn,name:""}, im=partImg(V.pn), st=S.phone.imgBusy===norm(V.pn);
+  return `<div class="phimg" role="dialog" aria-label="Part photo"><div class="phimg-top"><span><b class="mono">${esc(showPn(it.pn))}</b><br><span>${esc(showName(it.name))}</span></span><button data-act="imgclose" data-ctx="phone" aria-label="Close">✕</button></div>
+    <div class="phimg-stage">${V.data?`<img src="${V.data}" alt="${esc(showName(it.name))}">`:V.err?`<p style="color:#fff">${esc(V.err)}</p>`:`<p style="color:#ccc">Loading photo…</p>`}</div>
+    <div class="phimg-bot">${im?`<span>Added by ${esc(im.by||"")} · ${fmtDT(im.t)}</span>`:"<span></span>"}<label class="phimg-rep">${st?"Saving…":"📷 Replace photo"}<input type="file" accept="image/*" data-ch="imgfile" data-ctx="phone" data-pn="${esc(V.pn)}" aria-label="Replace photo"></label></div></div>`; }
+function imgViewHTML(){ const V=S.desk.imgView, it=itemByPn(V.pn)||{pn:V.pn,name:""}, im=partImg(V.pn), st=S.desk.imgBusy===norm(V.pn);
+  return `<div class="modal-bg"><div class="modal imgmodal" role="dialog" aria-label="Part image"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b class="mono">${esc(showPn(it.pn))}</b> · ${esc(showName(it.name))}</span><button class="btn sm" data-act="imgclose">Close</button></div>
+    <div class="imgstage">${V.data?`<img src="${V.data}" alt="${esc(showName(it.name))}">`:V.err?`<p class="err">${esc(V.err)}</p>`:`<p class="hint">Loading image…</p>`}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${V.data?`<a class="btn sm" href="${V.data}" download="${esc(showPn(it.pn).replace(/[^A-Za-z0-9_-]/g,"_"))}.jpg">⬇ Download</a>`:""}
+      <label class="btn sm" style="position:relative">${st?"Saving…":"🔁 Replace image"}<input type="file" accept="image/*" data-ch="imgfile" data-pn="${esc(V.pn)}" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Replace image"></label>
+      <button class="btn sm danger" data-act="imgdel" data-pn="${esc(V.pn)}">${S.desk.imgDel===norm(V.pn)?"Click again to remove":"✕ Remove image"}</button>
+      ${im?`<span class="hint">Attached by ${esc(im.by||"")} · ${fmtDT(im.t)}</span>`:""}</div></div></div>`; }
+
+/* ---------- phone: stock items ---------- */
+function psListHTML(){ const q=String(S.phone.psq||"").trim(); const F=S.phone.psFilter||"all";
+  let list;
+  if(q.length>=2) list=matchItems(q,40).map(x=>x.it); else list=[...S.items].sort((a,b)=>String(a.pn).localeCompare(String(b.pn)));
+  if(F==="img") list=list.filter(i=>partImg(i.pn)); else if(F==="noimg") list=list.filter(i=>!partImg(i.pn)&&!isTempPn(i.pn));
+  const shown=list.slice(0,q.length>=2?40:60);
+  if(!shown.length) return `<p class="hint">${q?"No part matches “"+esc(q)+"”.":"No parts here."}</p>`;
+  return shown.map(i=>{ const alts=Array.isArray(i.alt)?i.alt:[];
+    return `<div class="pscard"><div class="psmain"><b class="mono">${esc(isTempPn(i.pn)?"(no part no.)":showPn(i.pn))}</b><span>${esc(showName(i.name))}</span>
+      <span class="hint">${[i.brand,i.mrp!=null&&i.mrp!==""?"MRP "+rupee(i.mrp):"",i._pending?"⚠ to complete":""].filter(Boolean).map(esc).join(" · ")}</span>
+      ${alts.length?`<span class="hint">Alt: <span class="mono">${esc(alts.slice(0,4).join(", "))}</span></span>`:""}${lastOrderHTML(i)}</div>
+      <div class="psacts">${imgBtnHTML("phone",i.pn)}<button class="psord" data-act="psorder" data-pn="${esc(i.pn)}">🛒 Order</button></div></div>`; }).join("")+
+    (list.length>shown.length?`<p class="hint">Showing ${shown.length} of ${list.length}. Type to search.</p>`:""); }
+function psHTML(){ const F=S.phone.psFilter||"all", n=S.items.length, ni=S.items.filter(i=>partImg(i.pn)).length;
+  const chip=(k,l)=>`<button class="tlmb ${F===k?"on":""}" data-act="psfilter" data-f="${k}">${l}</button>`;
+  return `<input type="search" class="p-input" placeholder="🔍 Part no., name or alt no." data-in="psq" value="${esc(S.phone.psq||"")}" autocomplete="off" style="text-transform:uppercase">
+    <div class="trbar2">${chip("all",`All (${n})`)}${chip("img",`🖼 With photo (${ni})`)}${chip("noimg",`📷 No photo`)}</div>
+    <div id="pslist" class="pslist">${psListHTML()}</div>`; }
+
 /* ---------- part history (desktop) ---------- */
 function partHistHTML(pn){
   const k=norm(pn), it=itemByPn(pn)||{pn,name:""}, vn=id=>(vendorById(id)||{}).name||"";
@@ -2033,6 +2115,7 @@ function partEditHTML(){
     <label><input type="checkbox" data-ch="pe-keep" ${P.keepOld?"checked":""}> Keep <span class="mono">${esc(P.origPn)}</span> as an alternate number, so scanning the old number still finds this part</label>
     <label><input type="checkbox" data-ch="pe-refs" ${P.updRefs?"checked":""}> Update ${rc.orders} order${rc.orders===1?"":"s"} and ${rc.hist} past purchase${rc.hist===1?"":"s"} to the new number, so vendor history stays linked</label></div>
   ${P.err?`<p class="err" style="text-align:left;margin:0">${esc(P.err)}</p>`:""}
+  ${P.tempPn?"":partImgEditHTML(P.origPn)}
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-act="pesave">Save part</button><button class="btn" data-act="pecancel">Cancel</button><span style="flex:1"></span><button class="btn danger sm" data-act="peremove">${P.confirmDel?"Click again to remove from stock list":"Remove part"}</button></div>`;
 }
 async function savePartEdit(){
@@ -2071,6 +2154,7 @@ function renderModal0(){
   if(!S.desk.auth && S.tl && S.tl.desk && typeof tlModalHTML==="function"){ m.innerHTML=tlModalHTML(); return; }
   if(!S.desk.auth && S.tr && S.tr.desk.view && typeof trModalHTML==="function"){ m.innerHTML=trModalHTML(); return; }
   if(!S.desk.auth && S.ln && S.ln.desk.view && typeof lnModalHTML==="function"){ m.innerHTML=lnModalHTML(); return; }
+  if(S.desk.imgView){ m.innerHTML=imgViewHTML(); return; }
   if(!S.desk.auth && S.desk.hist){ m.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Part history" style="width:min(1100px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:22px">📜 Part history</h2><button class="btn sm" data-act="phclose">Close</button></div>${partHistHTML(S.desk.hist)}</div></div>`; return; }
   if(!S.desk.auth && S.cl && S.cl.desk.modal && typeof claimModalHTML==="function"){ m.innerHTML=claimModalHTML(); return; }
   if(S.desk.auth){ m.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Owner authorisation"><h2 style="font-size:24px">🔒 Owner authorisation</h2>${authHTML()}</div></div>`; return; }
@@ -2570,6 +2654,16 @@ const ACT = {
     try{ await writeOrder(o); await deleteDraft(d.id); delete D.dq[d.id]; delete D.dv[d.id]; D.cartFlash=v.id; renderDrafts(); renderTiles(); dtoast(`🛒 Added to ${v.name} cart`); setTimeout(()=>{ if(D.cartFlash===v.id){ D.cartFlash=null; renderDrafts(); } },1600); }
     catch(e){ el.disabled=false; dtoast("Could not add. Check the connection and try again."); } },
   cartview(el){ S.cartView=el.dataset.v; try{ localStorage.setItem("nim-cartview",S.cartView); }catch(e){} renderPhone(); },
+  async imgopen(el){ const pn=el.dataset.pn, ph=el.dataset.ctx==="phone", O=ph?S.phone:S.desk, R=ph?renderPhone:renderModal; O.imgView={pn,data:null,err:""}; R();
+    try{ const d=await loadPartImg(pn); if(O.imgView&&O.imgView.pn===pn){ if(d) O.imgView.data=d; else O.imgView.err="Photo not found."; R(); } }
+    catch(e){ if(O.imgView){ O.imgView.err="Could not load the photo – check the connection."; R(); } } },
+  imgclose(el){ if(el&&el.dataset.ctx==="phone"){ S.phone.imgView=null; return renderPhone(); } S.desk.imgView=null; S.desk.imgDel=null; renderModal(); },
+  async imgdel(el){ const k=norm(el.dataset.pn); if(S.desk.imgDel!==k){ S.desk.imgDel=k; return renderModal(); } S.desk.imgDel=null;
+    try{ await removePartImg(el.dataset.pn); if(S.desk.imgView) S.desk.imgView=null; dtoast("Image removed"); }catch(e){ dtoast("Could not remove – check the connection."); } renderModal(); renderDeskBody(); },
+  psgo(){ S.phone.menu=false; S.phone.screen="pstock"; renderPhone(); setTimeout(()=>{ const i=document.querySelector('#phone [data-in="psq"]'); if(i&&!S.phone.psq) i.focus(); },50); },
+  psback(){ S.phone.screen="home"; renderPhone(); },
+  psfilter(el){ S.phone.psFilter=el.dataset.f; renderPhone(); },
+  psorder(el){ const it=itemByPn(el.dataset.pn); if(!it) return; S.phone.form=emptyForm(); S.phone.screen="new"; applyItem("phone",it); renderPhone(); },
   phist(el){ S.desk.hist=el.dataset.pn; renderModal(); },
   phclose(){ S.desk.hist=null; renderModal(); },
   phln(el){ S.desk.hist=null; S.ln.desk.view=el.dataset.id; S.ln.desk.close=null; renderModal(); },
@@ -2688,6 +2782,7 @@ const IN = {
   "rv-bill"(el){ const R=S.recvs[el.dataset.ctx]; R.billNo=el.value; },
   "rv-challan"(el){ const R=S.recvs[el.dataset.ctx]; R.challanNo=el.value; },
   "rv-note"(el){ S.recvs[el.dataset.ctx].lines[el.dataset.id].note=el.value; },
+  psq(el){ S.phone.psq=el.value; const b=document.getElementById("pslist"); if(b) b.innerHTML=psListHTML(); },
   "res-note"(el){ const R=S.res[el.dataset.ctx]; if(R){ R.note=el.value; R.err=""; } },
   "ddq"(el){ const D=S.desk; D.dq=D.dq||{}; D.dq[el.dataset.id]=el.value; },
   "ddv"(el){ const D=S.desk; D.dv=D.dv||{}; D.dv[el.dataset.id]=el.value; const w=el.closest(".dven"); if(w){ const ok=!!vendorByName(el.value); w.classList.toggle("ok",ok); w.classList.toggle("bad",!ok&&!!el.value.trim()); } },
@@ -4453,6 +4548,12 @@ Object.assign(IN,{
   lnordq(el){ const O=S.ln[el.dataset.ctx].ord; if(O) O.rows[Number(el.dataset.i)].qty=el.value; },
   lnq(el){ const ctx=el.dataset.ctx, L=S.ln[ctx]; L.q=el.value; const b=document.getElementById("lnlist-"+ctx); if(b) b.innerHTML=lnCardsHTML(ctx,lnFiltered(ctx)); }
 });
+Object.assign(CH,{ async imgfile(el){ const f=el.files&&el.files[0], pn=el.dataset.pn, ph=el.dataset.ctx==="phone", O=ph?S.phone:S.desk, toast=ph?ptoast:dtoast; el.value=""; if(!f) return;
+    if(!/^image\//.test(f.type)){ toast("Choose a photo."); return; }
+    const redraw=()=>{ if(ph) renderPhone(); else { renderModal(); renderDeskBody(); } };
+    O.imgBusy=norm(pn); redraw();
+    try{ const d=await shrinkSmall(f); await savePartImg(pn,d,ph?"phone":"desk"); S._imgCache={}; if(O.imgView&&O.imgView.pn===pn) O.imgView.data=d; toast("Photo saved ✓"); }catch(e){ toast("Could not save the photo – check the connection."); }
+    O.imgBusy=null; redraw(); } });
 Object.assign(CH,{ lnf(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; if(!F) return; F[el.dataset.k]=el.value; lnRender(ctx); } });
 </script>
 </body>
