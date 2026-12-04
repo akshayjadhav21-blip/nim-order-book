@@ -144,11 +144,26 @@ tr.pend td{background:var(--warnbg)}
 .lnacts{display:flex;gap:8px;flex-wrap:wrap} .lnacts .btn{flex:1 1 200px;padding:12px;font-weight:700;white-space:normal;text-align:center}
 .lnclosed{padding:10px 12px;border-radius:10px;background:var(--okbg);margin:0} .lnlog summary{cursor:pointer;font-weight:600;margin-top:6px}
 .lndeskform .lnform{max-width:640px}
+.altmk{font-size:10px;font-weight:700;background:var(--warnbg);color:#8a5a00;border:1px solid var(--accent);border-radius:99px;padding:0 6px;margin-left:5px} .addalt .altmkin{flex:0 0 190px;width:190px}
+.chip.altedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;background:var(--warnbg);border-color:var(--accent)} .chip.altedit input{height:30px;padding:2px 8px;border:1.5px solid var(--line);border-radius:7px;font:inherit;font-size:13px;width:180px} .chip.altedit .altmkin{width:150px}
+.xralts span{display:inline-block;margin:1px 6px 1px 0;font-family:var(--mono,monospace);font-size:12px} .xralts i{font-style:normal;font-size:10px;font-weight:700;color:#8a5a00;background:var(--warnbg);border-radius:99px;padding:0 5px} .xrck{display:inline-flex;gap:5px;align-items:center;font-size:13px;cursor:pointer} .xrtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 12px;margin:6px 0}
+.altgroups{display:flex;flex-direction:column;gap:6px} .altgrp{display:flex;gap:8px;align-items:flex-start;border-left:3px solid var(--accent);padding-left:8px} .altgrp-h{flex:0 0 120px;font-size:12px;font-weight:800;color:#8a5a00;padding-top:6px} .altgrp-h.none{color:var(--muted)} .altgrp .chips{flex:1}
+.kittag{display:inline-block;font-size:11px;font-weight:700;color:#5b3fa0;background:#efe9fb;border-radius:6px;padding:1px 7px;margin-top:2px} .kitbox{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
 .nmimg{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .imgbtn{position:relative;flex:0 0 auto;border:1.5px solid var(--info);background:var(--info);color:#fff;border-radius:7px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap} .imgbtn:hover{filter:brightness(1.1)}
 .imgbtn.att{background:var(--panel);color:var(--muted);border:1.5px dashed var(--line);font-weight:600} .imgbtn.att:hover{border-color:var(--info);color:var(--info)}
 .imgbtn.att input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .pimgbox{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.psadd{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:2px dashed var(--ok);background:var(--okbg);color:var(--ok);border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;text-align:left;cursor:pointer;margin-top:4px} .psadd b{font-size:17px;color:var(--ink)} .psadd small{font-weight:400;color:var(--muted)}
+.psalt{border:0;background:#111;color:#fff;border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
+.phalt{position:absolute;inset:0;z-index:55;background:var(--bg,#f4f5f7);display:flex;flex-direction:column;border-radius:inherit;overflow:hidden}
+.phalt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:34px 14px 12px;background:#111;color:#fff} .phalt-top .hint{color:#bbb} .phalt-top b{font-size:18px}
+.phalt-top button{border:0;background:rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;flex:0 0 auto}
+.phalt-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.phalt-h{font-size:14px;margin-top:4px} .phalt-nos{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.phalt-no{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:16px} .phalt-no:first-child{border-top:0}
+.alsel{position:relative} .alsel select{position:absolute;inset:0;opacity:0;width:100%}
+.phupd{font-size:12px;font-weight:700;color:var(--info);border:1.5px dashed var(--info);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .pslist{display:flex;flex-direction:column;gap:8px}
 .pscard{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
 .psmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px} .psmain b{font-size:15px}
@@ -847,10 +862,12 @@ function altParts(item){
 function itemCardHTML(ctx,f){
   const L = ctx==="phone" ? t : (k=>T.en[k]);
   const it=itemByPn(f.item.pn)||f.item; const alts=Array.isArray(it.alt)?it.alt:[]; const ap=altParts(it);
-  let h=`<div class="itemcard"><span><span class="mono">${esc(showPn(f.item.pn))}</span><br>${esc(showName(f.item.name))}${f.item.brand?" · "+esc(f.item.brand):""}${it.mrp!=null&&it.mrp!==""?" · MRP "+rupee(it.mrp):""}${ctx==="desk"&&it._pending?` <span class="gstp">To complete: ${esc(missingOf(it).join(", "))}</span>`:""}${alts.length?`<br><span class="hint">Alt. nos: <span class="mono">${esc(alts.join(", "))}</span></span>`:""}<br>${lastOrderHTML(it)}</span><span style="margin-left:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch">${it.isNew?"":imgBtnHTML(ctx,f.item.pn)}${ctx==="desk"&&!it.isNew?`<button class="chg" style="margin-left:0" data-act="pedit" data-pn="${esc(it.pn)}">Edit part</button>`:""}<button class="chg" style="margin-left:0" data-act="iclear" data-ctx="${ctx}">${esc(L("change"))}</button></span></div>`;
+  let h=`<div class="itemcard"><span><span class="mono">${esc(showPn(f.item.pn))}</span><br>${esc(showName(f.item.name))}${f.item.brand?" · "+esc(f.item.brand):""}${it.mrp!=null&&it.mrp!==""?" · MRP "+rupee(it.mrp):""}${ctx==="desk"&&it._pending?` <span class="gstp">To complete: ${esc(missingOf(it).join(", "))}</span>`:""}${alts.length?`<br><span class="hint">Alt. nos: <span class="mono">${esc(altsTxt(it))}</span></span>`:""}${(it.kit||[]).length?`<br><span class="kittag">🧰 Kit: ${esc(it.kit.join(" + "))}</span>`:""}<br>${lastOrderHTML(it)}</span><span style="margin-left:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch">${it.isNew?"":imgBtnHTML(ctx,f.item.pn)}${ctx==="desk"&&!it.isNew?`<button class="chg" style="margin-left:0" data-act="pedit" data-pn="${esc(it.pn)}">Edit part</button>`:""}<button class="chg" style="margin-left:0" data-act="iclear" data-ctx="${ctx}">${esc(L("change"))}</button></span></div>`;
   if(ap.length) h+=`<div class="altbox"><b>Alternate parts in stock list</b>${ap.slice(0,6).map(a=>`<button data-act="ipick" data-ctx="${ctx}" data-pn="${esc(a.pn)}"><span><span class="mono">${esc(a.pn)}</span> · ${esc(a.name)}${a.brand?" · "+esc(a.brand):""}${a.mrp!=null&&a.mrp!==""?" · MRP "+rupee(a.mrp):""}</span><span class="use">Use this</span></button>`).join("")}</div>`;
   return h;
 }
+const altLabel=(i,a)=>{ const m=i&&i.altMk&&i.altMk[norm(a)]; return m?`${a} (${m})`:a; };
+const altsTxt=i=>(Array.isArray(i.alt)?i.alt:[]).map(a=>altLabel(i,a)).join(", ");
 const viaTxt = x => x.via && norm(x.via)!==norm(bareOf(x.it&&x.it.pn)) ? ` <span class="hint">(alt no. ${esc(x.via)})</span>` : "";
 const liveOrders = () => Object.values(S.orders).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
 const deskUser = () => S.employees.find(e=>e.id===S.desk.userId) || S.employees.find(e=>e.role==="owner") || {id:"owner",name:"Owner",role:"owner"};
@@ -1621,7 +1638,7 @@ function renderPhone(){
     head=`<div class="p-head"><button class="back" data-act="sclose">${esc(t("back"))}</button><b>${esc(t("scan").replace("📷 ",""))}</b></div>`;
     body=scanHTML("phone");
   }
-  el.innerHTML = sbar+head+`<div class="p-body">${body}</div>`+(P.user&&P.menu?drawerHTML():"")+(P.user&&P.imgView?phImgViewHTML():"")+(P.toast?`<div class="toast" role="status">${esc(P.toast)}</div>`:"");
+  el.innerHTML = sbar+head+`<div class="p-body">${body}</div>`+(P.user&&P.menu?drawerHTML():"")+(P.user&&P.altView&&P.screen==="pstock"?psAltHTML():"")+(P.user&&P.imgView?phImgViewHTML():"")+(P.toast?`<div class="toast" role="status">${esc(P.toast)}</div>`:"");
   el.dataset.s = P.user?P.screen:"login";
   const nb=el.querySelector(".p-body"); if(nb && prevScreen===el.dataset.s) nb.scrollTop=st;
   applyGSearch(el);
@@ -1933,7 +1950,7 @@ const csvCell = v => { const s=String(v??""); return /[",\n]/.test(s)?`"${s.repl
 function stockShellHTML(){
   const D=S.desk;
   let h=`<div class="toolbar"><input type="search" placeholder="Search part no. or item name" data-in="sq" value="${esc(D.stockQ)}" style="flex:1 1 220px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)" aria-label="Search stock items">
-    <button class="btn" data-act="lsopen">🏷 Groups &amp; Categories</button><button class="btn ${D.pendingOnly?"pri":""}" data-act="spend">To complete (${pendingParts().length})</button><button class="btn" data-act="sadd">➕ Add new part</button><label class="btn dark" style="position:relative">Import stock list (Excel / CSV)<input type="file" accept=".csv,.xlsx,.xls,text/csv" data-ch="simport" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Import stock list"></label></div>`;
+    <button class="btn" data-act="lsopen">🏷 Groups &amp; Categories</button><button class="btn ${D.pendingOnly?"pri":""}" data-act="spend">To complete (${pendingParts().length})</button><button class="btn" data-act="sadd">➕ Add new part</button><label class="btn dark" style="position:relative">Import stock list (Excel / CSV)<input type="file" accept=".csv,.xlsx,.xls,text/csv" data-ch="simport" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Import stock list"></label><label class="btn" style="position:relative" title="Fleetguard-style cross-reference sheet: part no., alternate nos with make, kit contents">🔗 Import cross-reference<input type="file" accept=".xlsx,.xls" data-ch="xrfile" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Import cross-reference"></label></div>`;
   if(D.importPrev){
     const p=D.importPrev;
     h+=`<div class="preview"><b>Preview: ${esc(p.file)}: ${p.rows.length} items found (${p.add} new, ${p.upd} already in the list will be updated)</b>
@@ -1954,7 +1971,7 @@ function renderStockTable(){
   el.innerHTML=`<div class="tbl-wrap"><table class="inl"><thead><tr><th>Part no.</th><th>Item name</th><th>Alternate nos.</th><th>Group / make</th><th>Category</th><th class="num">MRP</th><th class="num">GST %</th><th>HSN</th><th class="num">Vendors</th><th></th></tr></thead><tbody>${shown.map(i=>{
     const ed=D.stockEdit&&D.stockEdit.key===norm(i.pn);
     if(ed){ const e=D.stockEdit; return `<tr><td><input class="mono" data-in="se-pn" value="${esc(e.pn)}" aria-label="Part no."></td><td><input data-in="se-name" value="${esc(e.name)}" aria-label="Item name"></td><td><input class="mono" data-in="se-alt" value="${esc(e.alt)}" placeholder="e.g. JC8017A, P4300902" aria-label="Alternate numbers"></td><td><input data-in="se-brand" value="${esc(e.brand)}" aria-label="Brand"></td><td><input data-in="se-cat" value="${esc(e.cat)}" aria-label="Category"></td><td><input type="number" min="0" data-in="se-mrp" value="${esc(e.mrp)}" aria-label="MRP" style="width:90px"></td><td><input type="number" min="0" data-in="se-gst" value="${esc(e.gst)}" aria-label="GST %" style="width:70px"></td><td><input data-in="se-hsn" value="${esc(e.hsn)}" aria-label="HSN code" style="width:90px"></td><td></td><td class="nowrap"><button class="btn sm ok" data-act="sesave">${e.pending?"Save":"Save"}</button> <button class="btn sm" data-act="secancel">Cancel</button> <button class="btn sm danger" data-act="sedel">Remove</button></td></tr>`; }
-    return `<tr class="${i._pending?"pend":""}"><td class="mono nowrap">${esc(showPn(i.pn))}${i._pending?`<br><span class="gstp">Missing: ${esc(missingOf(i).join(", "))}</span>`:""}</td><td><div class="nmimg"><span>${esc(showName(i.name))}</span>${isTempPn(i.pn)?"":partImg(i.pn)?`<button class="imgbtn" data-act="imgopen" data-pn="${esc(i.pn)}" title="Open image">🖼 Open image</button>`:S.desk.imgBusy===norm(i.pn)?`<span class="imgbtn att">Saving…</span>`:`<label class="imgbtn att" title="Attach a photo of this part">📎 Attach image<input type="file" accept="image/*" data-ch="imgfile" data-pn="${esc(i.pn)}" aria-label="Attach image"></label>`}</div>${i._pending?`<span class="hint">Added by ${esc(i.addedBy||"")} on ${esc((i.device||"").toLowerCase())}, ${fmtDT(i.created)}</span>`:""}</td><td class="mono hint">${esc((i.alt||[]).join(", "))}</td><td>${esc(i.brand||"")}</td><td>${esc(i.cat||"")}</td><td class="num">${i.mrp!=null&&i.mrp!==""?rupee(i.mrp):"—"}</td><td class="num">${i.gst!=null&&i.gst!==""?esc(i.gst)+"%":"—"}</td><td class="mono">${esc(i.hsn||"—")}</td><td class="num">${vendorStats(i.pn).length}</td><td class="nowrap"><button class="btn sm phbtn" data-act="phist" data-pn="${esc(i.pn)}" title="Order, receipt, claim and loan history">📜 History</button> <button class="btn sm ${i._pending?"pri":""}" data-act="sedit" data-pn="${esc(i.pn)}">${i._pending?"Complete":"Edit"}</button></td></tr>`;
+    return `<tr class="${i._pending?"pend":""}"><td class="mono nowrap">${esc(showPn(i.pn))}${i._pending?`<br><span class="gstp">Missing: ${esc(missingOf(i).join(", "))}</span>`:""}</td><td><div class="nmimg"><span>${esc(showName(i.name))}${(i.kit||[]).length?`<br><span class="kittag">🧰 Kit: ${esc(i.kit.join(" + "))}</span>`:""}</span>${isTempPn(i.pn)?"":partImg(i.pn)?`<button class="imgbtn" data-act="imgopen" data-pn="${esc(i.pn)}" title="Open image">🖼 Open image</button>`:S.desk.imgBusy===norm(i.pn)?`<span class="imgbtn att">Saving…</span>`:`<label class="imgbtn att" title="Attach a photo of this part">📎 Attach image<input type="file" accept="image/*" data-ch="imgfile" data-pn="${esc(i.pn)}" aria-label="Attach image"></label>`}</div>${i._pending?`<span class="hint">Added by ${esc(i.addedBy||"")} on ${esc((i.device||"").toLowerCase())}, ${fmtDT(i.created)}</span>`:""}</td><td class="mono hint">${esc(altsTxt(i))}</td><td>${esc(i.brand||"")}</td><td>${esc(i.cat||"")}</td><td class="num">${i.mrp!=null&&i.mrp!==""?rupee(i.mrp):"—"}</td><td class="num">${i.gst!=null&&i.gst!==""?esc(i.gst)+"%":"—"}</td><td class="mono">${esc(i.hsn||"—")}</td><td class="num">${vendorStats(i.pn).length}</td><td class="nowrap"><button class="btn sm phbtn" data-act="phist" data-pn="${esc(i.pn)}" title="Order, receipt, claim and loan history">📜 History</button> <button class="btn sm ${i._pending?"pri":""}" data-act="sedit" data-pn="${esc(i.pn)}">${i._pending?"Complete":"Edit"}</button></td></tr>`;
   }).join("")}</tbody></table></div><p class="hint">${list.length} item${list.length===1?"":"s"}${list.length>shown.length?`, showing the first ${shown.length}. Search to narrow down`:""}.</p>`+(q&&list.length===1&&!D.stockEdit?`<div class="phinline">${partHistHTML(list[0].pn)}</div>`:"");
 }
 /* ---------- part images ---------- */
@@ -2002,13 +2019,31 @@ function psListHTML(){ const q=String(S.phone.psq||"").trim(); const F=S.phone.p
   if(q.length>=2) list=matchItems(q,40).map(x=>x.it); else list=[...S.items].sort((a,b)=>String(a.pn).localeCompare(String(b.pn)));
   if(F==="img") list=list.filter(i=>partImg(i.pn)); else if(F==="noimg") list=list.filter(i=>!partImg(i.pn)&&!isTempPn(i.pn));
   const shown=list.slice(0,q.length>=2?40:60);
-  if(!shown.length) return `<p class="hint">${q?"No part matches “"+esc(q)+"”.":"No parts here."}</p>`;
+  const exact=q.length>=2&&list.some(i=>norm(i.pn)===norm(gtPn(q))||norm(showPn(i.pn))===norm(q)||(i.alt||[]).some(a=>norm(a)===norm(q)));
+  const addBtn=q.length>=2&&!exact&&F==="all"?`<button class="psadd" data-act="psnew"><span>➕ Add new part no.</span><b class="mono">${esc(gtPn(q))}</b><small>Not in the stock list? Add it here</small></button>`:"";
+  if(!shown.length) return `<p class="hint">${q?"No part matches “"+esc(q)+"”.":"No parts here."}</p>`+addBtn;
   return shown.map(i=>{ const alts=Array.isArray(i.alt)?i.alt:[];
     return `<div class="pscard"><div class="psmain"><b class="mono">${esc(isTempPn(i.pn)?"(no part no.)":showPn(i.pn))}</b><span>${esc(showName(i.name))}</span>
       <span class="hint">${[i.brand,i.mrp!=null&&i.mrp!==""?"MRP "+rupee(i.mrp):"",i._pending?"⚠ to complete":""].filter(Boolean).map(esc).join(" · ")}</span>
-      ${alts.length?`<span class="hint">Alt: <span class="mono">${esc(alts.slice(0,4).join(", "))}</span></span>`:""}${lastOrderHTML(i)}</div>
-      <div class="psacts">${imgBtnHTML("phone",i.pn)}<button class="psord" data-act="psorder" data-pn="${esc(i.pn)}">🛒 Order</button></div></div>`; }).join("")+
-    (list.length>shown.length?`<p class="hint">Showing ${shown.length} of ${list.length}. Type to search.</p>`:""); }
+      ${alts.length?`<span class="hint">Alt: <span class="mono">${esc(alts.slice(0,4).map(a=>altLabel(i,a)).join(", "))}</span></span>`:""}${(i.kit||[]).length?`<span class="kittag">🧰 Kit: ${esc(i.kit.join(" + "))}</span>`:""}${lastOrderHTML(i)}</div>
+      <div class="psacts">${imgBtnHTML("phone",i.pn)}<button class="psord" data-act="psorder" data-pn="${esc(i.pn)}">🛒 Order</button>${alts.length||altParts(i).length||(i.kit||[]).length?`<button class="psalt" data-act="psalt" data-pn="${esc(i.pn)}">🔀 Alternates</button>`:""}</div></div>`; }).join("")+
+    (list.length>shown.length?`<p class="hint">Showing ${shown.length} of ${list.length}. Type to search.</p>`:"")+addBtn; }
+function psAltHTML(){ const it=itemByPn(S.phone.altView); if(!it) return ""; const alts=Array.isArray(it.alt)?it.alt:[], ap=altParts(it), busy=S.phone.altBusy;
+  const groups=[...(S.groups||[])].sort((x,y)=>String(x).localeCompare(String(y)));
+  return `<div class="phalt" role="dialog" aria-label="Alternates"><div class="phalt-top"><span><span class="hint">Alternates for</span><br><b class="mono">${esc(showPn(it.pn))}</b><br><span>${esc(showName(it.name))}</span></span><button data-act="psaltx" aria-label="Close">✕</button></div>
+    <div class="phalt-body">
+      <b class="phalt-h">Alternate numbers (${alts.length})</b>
+      ${alts.length?`<div class="phalt-nos">${alts.map(a=>{ const m=it.altMk&&it.altMk[norm(a)], k=norm(a);
+        return `<div class="phalt-no"><span class="mono">${esc(a)}</span>${busy===k?`<span class="hint">Saving…</span>`:m?`<span class="altmk alsel">${esc(m)}<select data-ch="altmk" data-pn="${esc(it.pn)}" data-a="${esc(a)}" aria-label="Change make">${groups.map(g=>`<option ${norm(g)===norm(m)?"selected":""}>${esc(g)}</option>`).join("")}</select></span>`
+          :`<span class="phupd alsel">＋ Update make<select data-ch="altmk" data-pn="${esc(it.pn)}" data-a="${esc(a)}" aria-label="Update make"><option value="" selected disabled>Choose make</option>${groups.map(g=>`<option>${esc(g)}</option>`).join("")}</select></span>`}</div>`; }).join("")}</div>`:`<p class="hint">No alternate numbers saved for this part.</p>`}
+      ${(it.kit||[]).length?`<b class="phalt-h">Kit contents (${it.kit.length})</b><div class="phalt-nos">${it.kit.map(k=>{ const c=itemByPn(gtPn(k))||itemByPn(k); return `<div class="phalt-no"><span><span class="mono">${esc(k)}</span>${c?`<br><span class="hint">${esc(showName(c.name))}</span>`:`<br><span class="hint">not in stock list</span>`}</span>${c?`<button class="psord" data-act="psorder" data-pn="${esc(c.pn)}">🛒 Order</button>`:""}</div>`; }).join("")}</div>`:""}
+      ${ap.length?`<b class="phalt-h">Other parts in stock list with the same number (${ap.length})</b>${ap.map(x=>`<div class="pscard"><div class="psmain"><b class="mono">${esc(showPn(x.pn))}</b><span>${esc(showName(x.name))}</span><span class="hint">${[x.brand,x.mrp!=null&&x.mrp!==""?"MRP "+rupee(x.mrp):""].filter(Boolean).map(esc).join(" · ")}</span></div><div class="psacts">${imgBtnHTML("phone",x.pn)}<button class="psord" data-act="psorder" data-pn="${esc(x.pn)}">🛒 Order</button></div></div>`).join("")}`:""}
+    </div></div>`; }
+async function setAltMake(pn,a,mk){ const k=norm(pn), ak=norm(a);
+  const st=S.stockItems.find(i=>norm(i.pn)===k);
+  if(st){ await saveChunks("stock",S.stockItems.map(i=>norm(i.pn)===k?{...i,altMk:{...(i.altMk||{}),[ak]:mk}}:i)); }
+  else { const np=S.newParts.find(i=>norm(i.pn)===k); if(!np) throw new Error("not found"); await saveNewPart({...np,altMk:{...(np.altMk||{}),[ak]:mk}}); }
+  if(!S.db) rebuildItems(); }
 function psHTML(){ const F=S.phone.psFilter||"all", n=S.items.length, ni=S.items.filter(i=>partImg(i.pn)).length;
   const chip=(k,l)=>`<button class="tlmb ${F===k?"on":""}" data-act="psfilter" data-f="${k}">${l}</button>`;
   return `<input type="search" class="p-input" placeholder="🔍 Part no., name or alt no." data-in="psq" value="${esc(S.phone.psq||"")}" autocomplete="off" style="text-transform:uppercase">
@@ -2091,7 +2126,7 @@ function logHTML(){
 /* ---------- part editor (desktop) ---------- */
 function openPartEdit(pn){
   const i=itemByPn(pn); if(!i) return;
-  S.desk.partEdit={key:norm(i.pn),origPn:i.pn,tempPn:isTempPn(i.pn),pending:!!i._pending,npId:i.id||null,pn:isTempPn(i.pn)?"":i.pn,name:i.name||"",brand:i.brand||"",cat:i.cat||"",mrp:i.mrp??"",gst:i.gst??"",hsn:i.hsn||"",alts:[...(i.alt||[])],newAlt:"",keepOld:!isTempPn(i.pn),updRefs:true,err:"",confirmDel:false};
+  S.desk.partEdit={key:norm(i.pn),origPn:i.pn,tempPn:isTempPn(i.pn),pending:!!i._pending,npId:i.id||null,pn:isTempPn(i.pn)?"":i.pn,name:i.name||"",brand:i.brand||"",cat:i.cat||"",mrp:i.mrp??"",gst:i.gst??"",hsn:i.hsn||"",alts:[...(i.alt||[])],newAlt:"",keepOld:!isTempPn(i.pn),updRefs:true,err:"",confirmDel:false,altMk:{...(i.altMk||{})},newAltMk:"",kit:[...(i.kit||[])],newKit:""};
   renderModal(); setTimeout(()=>{ const e=$("#pe-pn"); if(e) e.focus(); },30);
 }
 function refCounts(key){ return {orders:liveOrders().filter(o=>norm(o.pn)===key).length, hist:S.history.filter(h=>norm(h.pn)===key).length}; }
@@ -2103,8 +2138,17 @@ function partEditHTML(){
     <label class="wide">Part no. (main)<input id="pe-pn" class="pnmain" data-in="pe-pn" value="${esc(P.pn)}" autocomplete="off" placeholder="${P.tempPn?"Part number missing – type it here":""}"></label>
     <label class="wide">Part description<input data-in="pe-name" value="${esc(P.name)}"></label>
     <div class="wide" style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;color:var(--muted)">Alternate part numbers</span>
-      <div class="chips">${P.alts.length?P.alts.map((a,i)=>{ const u=usedBy(a); return `<span class="chip">${esc(a)}${u.length?`<span class="also">also on ${esc(u.slice(0,2).join(", "))}${u.length>2?"…":""}</span>`:""}<button data-act="pemain" data-i="${i}" title="Make this the main part number">Make main</button><button class="x" data-act="pedel" data-i="${i}" aria-label="Remove ${esc(a)}">✕</button></span>`; }).join(""):`<span class="hint">No alternate numbers yet.</span>`}</div>
-      <div class="addalt"><input id="pe-newalt" data-in="pe-newalt" value="${esc(P.newAlt)}" placeholder="Add alternate no. (comma for several)" autocomplete="off"><button class="btn sm dark" data-act="peadd">Add</button></div></div>
+      ${(()=>{ if(!P.alts.length) return `<div class="chips"><span class="hint">No alternate numbers yet.</span></div>`; const chip=(a,i)=>{ const u=usedBy(a); const mk=(P.altMk||{})[norm(a)];
+        if(P.altEdit&&P.altEdit.i===i) return `<span class="chip altedit"><input id="pe-altedit" data-in="pe-altedit" data-k="v" value="${esc(P.altEdit.v)}" aria-label="Alternate no."><input class="altmkin" data-in="pe-altedit" data-k="mk" data-combo="groups" value="${esc(P.altEdit.mk)}" placeholder="Group / make ▾" autocomplete="off" aria-label="Make"><button class="btn sm ok" data-act="pealtsave">Save</button><button class="btn sm" data-act="pealtcancel">Cancel</button>${P.altEdit.err?`<span class="also" style="color:var(--bad)">${esc(P.altEdit.err)}</span>`:""}</span>`;
+        return `<span class="chip">${esc(a)}${u.length?`<span class="also">also on ${esc(u.slice(0,2).join(", "))}${u.length>2?"…":""}</span>`:""}<button data-act="pealtedit" data-i="${i}" title="Edit this number or its make">✎ Edit</button><button data-act="pemain" data-i="${i}" title="Make this the main part number">Make main</button><button class="x" data-act="pedel" data-i="${i}" aria-label="Remove ${esc(a)}">✕</button></span>`; };
+        const groups=new Map(); P.alts.forEach((a,i)=>{ const g=(P.altMk||{})[norm(a)]||""; if(!groups.has(g)) groups.set(g,[]); groups.get(g).push([a,i]); });
+        const keys=[...groups.keys()].sort((x,y)=>(x===""?1:0)-(y===""?1:0)||x.localeCompare(y));
+        return `<div class="altgroups">${keys.map(g=>`<div class="altgrp"><span class="altgrp-h ${g?"":"none"}">${g?esc(g):"No make"} <span class="hint">(${groups.get(g).length})</span></span><div class="chips">${groups.get(g).map(([a,i])=>chip(a,i)).join("")}</div></div>`).join("")}</div>`; })()}
+      <div class="addalt"><input id="pe-newalt" data-in="pe-newalt" value="${esc(P.newAlt)}" placeholder="Add alternate no. (comma for several)" autocomplete="off"><input id="pe-newaltmk" class="altmkin" data-in="pe-newaltmk" data-combo="groups" value="${esc(P.newAltMk||"")}" placeholder="Group / make ▾" autocomplete="off" aria-label="Group / make of this alternate no."><button class="btn sm dark" data-act="peadd">Add</button></div>
+</div>
+    <div class="wide kitbox"><span style="font-size:12px;font-weight:600;color:var(--muted)">Kit contents <span style="font-weight:400">(parts inside this kit / set)</span></span>
+      <div class="chips">${(P.kit||[]).length?P.kit.map((k,i)=>{ const it=itemByPn(gtPn(k))||itemByPn(k); return `<span class="chip kitchip">${esc(k)}${it?`<span class="also">${esc(showName(it.name).slice(0,28))}</span>`:`<span class="also" style="color:var(--bad)">not in stock list</span>`}<button class="x" data-act="pekitdel" data-i="${i}" aria-label="Remove ${esc(k)}">✕</button></span>`; }).join(""):`<span class="hint">Not a kit, or contents not added yet.</span>`}</div>
+      <div class="addalt"><input id="pe-newkit" data-in="pe-newkit" value="${esc(P.newKit||"")}" placeholder="Add kit part no. (e.g. AF4669 + AF4670)" autocomplete="off"><button class="btn sm dark" data-act="pekitadd">Add</button></div></div>
     <label>Group / make<input data-in="pe-brand" data-combo="groups" autocomplete="off" value="${esc(P.brand)}"></label>
     <label>Category<input data-in="pe-cat" data-combo="cats" autocomplete="off" value="${esc(P.cat)}"></label>
     <label>MRP ₹<input type="number" min="0" data-in="pe-mrp" value="${esc(P.mrp)}"></label>
@@ -2130,7 +2174,8 @@ async function savePartEdit(){
   if(changed && P.keepOld) alts.push(P.origPn);
   const seen=new Set([norm(newPn)]); alts=alts.map(a=>String(a).toUpperCase().trim()).filter(a=>{ const k=norm(a); if(!k||seen.has(k)) return false; seen.add(k); return true; });
   const num=v=>String(v).trim()===""?null:Number(v);
-  const fields={pn:newPn,name:String(P.name).trim(),brand:String(P.brand).trim(),cat:String(P.cat).trim(),mrp:num(P.mrp),gst:num(P.gst),hsn:String(P.hsn).trim(),alt:alts};
+  const altMk={}; alts.forEach(a=>{ const m=(P.altMk||{})[norm(a)]; if(m) altMk[norm(a)]=m; });
+  const fields={pn:newPn,name:String(P.name).trim(),brand:String(P.brand).trim(),cat:String(P.cat).trim(),mrp:num(P.mrp),gst:num(P.gst),hsn:String(P.hsn).trim(),alt:alts,altMk,kit:(P.kit||[]).filter(k=>norm(k))};
   const who=deskUser(); let msg="Part saved ✓";
   if(P.pending){
     const np=S.newParts.find(x=>x.id===P.npId)||{};
@@ -2154,6 +2199,7 @@ function renderModal0(){
   if(!S.desk.auth && S.tl && S.tl.desk && typeof tlModalHTML==="function"){ m.innerHTML=tlModalHTML(); return; }
   if(!S.desk.auth && S.tr && S.tr.desk.view && typeof trModalHTML==="function"){ m.innerHTML=trModalHTML(); return; }
   if(!S.desk.auth && S.ln && S.ln.desk.view && typeof lnModalHTML==="function"){ m.innerHTML=lnModalHTML(); return; }
+  if(S.desk.xr){ m.innerHTML=xrHTML(); return; }
   if(S.desk.imgView){ m.innerHTML=imgViewHTML(); return; }
   if(!S.desk.auth && S.desk.hist){ m.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Part history" style="width:min(1100px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:22px">📜 Part history</h2><button class="btn sm" data-act="phclose">Close</button></div>${partHistHTML(S.desk.hist)}</div></div>`; return; }
   if(!S.desk.auth && S.cl && S.cl.desk.modal && typeof claimModalHTML==="function"){ m.innerHTML=claimModalHTML(); return; }
@@ -2304,7 +2350,7 @@ const ACT = {
   inewany(el){ const ctx=el.dataset.ctx, f=formOf(ctx); f.newPart={pn:String(f.pn||"").toUpperCase().trim(),name:String(f.nameQ||"").trim().toUpperCase(),mrp:"",err:""}; if(ctx==="phone") renderPhone(); else rerenderDForm(); const i=$(f.newPart.pn?"#np-name-"+ctx:"#np-pn-"+ctx); if(i) i.focus(); },
   inewname(el){ const ctx=el.dataset.ctx, f=formOf(ctx); f.newPart={pn:String(f.pn||"").toUpperCase().trim(),name:String(f.nameQ||"").trim().toUpperCase(),mrp:"",err:""}; if(ctx==="phone") renderPhone(); else rerenderDForm(); const i=$("#np-pn-"+ctx); if(i) i.focus(); },
   inew(el){ const ctx=el.dataset.ctx, f=formOf(ctx); f.newPart={pn:norm(f.pn)?gtPn(f.pn):"",name:"",mrp:"",err:""}; if(ctx==="phone"){ renderPhone(); const i=$("#np-name-phone"); if(i) i.focus(); } else { rerenderDForm(); const i=$("#np-name-desk"); if(i) i.focus(); } },
-  npcancel(el){ const ctx=el.dataset.ctx, f=formOf(ctx); if(ctx==="phone"&&f.standalone){ S.phone.screen="home"; renderPhone(); return; } f.newPart=null; if(ctx==="phone") renderPhone(); else rerenderDForm(); },
+  npcancel(el){ const ctx=el.dataset.ctx, f=formOf(ctx); if(ctx==="phone"&&f.standalone){ S.phone.screen=f.fromStock?"pstock":"home"; renderPhone(); return; } f.newPart=null; if(ctx==="phone") renderPhone(); else rerenderDForm(); },
   async npsave(el){
     const ctx=el.dataset.ctx, f=formOf(ctx), n=f.newPart; if(!n) return;
     let pn=gtPn(n.pn);
@@ -2325,7 +2371,8 @@ const ACT = {
       try{ await saveNewPart(np); }catch(e){ n.err="Could not add the part. Check the connection and try again."; el.disabled=false; ctx==="phone"?renderPhone():rerenderDForm(); return; }
       if(!S.items.some(i=>norm(i.pn)===norm(pn))){ S.newParts=[...S.newParts,np]; rebuildItems(); }
     }
-    if(ctx==="phone" && f.standalone){ f.newPart={pn:"",name:"",mrp:"",err:""}; renderPhone(); ptoast(ex?`${pn} is already in the stock list`:`${isTempPn(pn)?"Part":pn} added ✓ The office will complete the details.`); return; }
+    if(ctx==="phone" && f.standalone&&f.fromStock){ S.phone.psq=showPn(pn); S.phone.psFilter="all"; S.phone.screen="pstock"; renderPhone(); ptoast(ex?`${pn} is already in the stock list`:`${isTempPn(pn)?"Part":pn} added ✓ The office will complete the details.`); return; }
+    else if(ctx==="phone" && f.standalone){ f.newPart={pn:"",name:"",mrp:"",err:""}; renderPhone(); ptoast(ex?`${pn} is already in the stock list`:`${isTempPn(pn)?"Part":pn} added ✓ The office will complete the details.`); return; }
     f.newPart=null; applyItem(ctx, itemByPn(pn)||{pn,name:n.name.trim()});
     if(ctx==="phone"&&(isTempPn(pn)||!n.name.trim())) ptoast("Saved. The office will fill in the missing details.");
     if(ctx==="phone") renderPhone(); else rerenderDForm();
@@ -2486,7 +2533,19 @@ const ACT = {
   async lspull(){ try{ await ensureInLists(S.items.map(i=>i.brand),S.items.map(i=>i.cat)); dtoast("Names added ✓"); }catch(e){ dtoast("Could not save."); } renderModal(); },
   pedit(el){ openPartEdit(el.dataset.pn); },
   pecancel(){ S.desk.partEdit=null; renderModal(); },
-  peadd(){ const P=S.desk.partEdit; const add=parseAlt(P.newAlt); if(!add.length) return; const have=new Set([norm(P.pn),...P.alts.map(norm)]); add.forEach(a=>{ if(!have.has(norm(a))){ P.alts.push(a); have.add(norm(a)); } }); P.newAlt=""; renderModal(); const e=$("#pe-newalt"); if(e) e.focus(); },
+  peadd(){ const P=S.desk.partEdit; const add=parseAlt(P.newAlt); if(!add.length) return; P.altMk=P.altMk||{}; const mk=cleanName(P.newAltMk||"").toUpperCase(); const have=new Set([norm(P.pn),...P.alts.map(norm)]);
+    add.forEach(a=>{ if(norm(a)===norm(P.pn)) return; if(!have.has(norm(a))){ P.alts.push(a); have.add(norm(a)); } if(mk) P.altMk[norm(a)]=mk; else if(!P.altMk[norm(a)]) delete P.altMk[norm(a)]; });
+    P.newAlt=""; renderModal(); const e=$("#pe-newalt"); if(e) e.focus(); },
+  pealtedit(el){ const P=S.desk.partEdit, i=Number(el.dataset.i), a=P.alts[i]; P.altEdit={i,v:a,mk:(P.altMk||{})[norm(a)]||"",err:""}; renderModal(); const e=$("#pe-altedit"); if(e){ e.focus(); e.select(); } },
+  pealtcancel(){ S.desk.partEdit.altEdit=null; renderModal(); },
+  pealtsave(){ const P=S.desk.partEdit, E=P.altEdit; if(!E) return; const v=String(E.v||"").trim().toUpperCase(), old=P.alts[E.i];
+    if(!norm(v)){ E.err="Enter the number"; return renderModal(); }
+    if(norm(v)===norm(P.pn)||P.alts.some((a,j)=>j!==E.i&&norm(a)===norm(v))){ E.err="Already on this part"; return renderModal(); }
+    P.altMk=P.altMk||{}; const mk=cleanName(E.mk||"").toUpperCase(); delete P.altMk[norm(old)]; if(mk) P.altMk[norm(v)]=mk;
+    P.alts[E.i]=v; P.altEdit=null; renderModal(); },
+  pekitadd(){ const P=S.desk.partEdit; P.kit=P.kit||[]; const add=String(P.newKit||"").split(/[+,;\n]+/).map(x=>x.trim().toUpperCase()).filter(x=>norm(x)); if(!add.length) return;
+    const have=new Set(P.kit.map(norm)); add.forEach(a=>{ if(!have.has(norm(a))&&norm(a)!==norm(P.pn)){ P.kit.push(a); have.add(norm(a)); } }); P.newKit=""; renderModal(); const e=$("#pe-newkit"); if(e) e.focus(); },
+  pekitdel(el){ const P=S.desk.partEdit; P.kit.splice(Number(el.dataset.i),1); renderModal(); },
   pedel(el){ const P=S.desk.partEdit; P.alts.splice(Number(el.dataset.i),1); renderModal(); },
   pemain(el){ const P=S.desk.partEdit, i=Number(el.dataset.i), a=P.alts[i]; P.alts.splice(i,1); if(norm(P.pn)&&norm(P.pn)!==P.key) P.alts.push(String(P.pn).toUpperCase().trim()); P.pn=a; renderModal(); },
   async pesave(el){ el.disabled=true; let ok=false; try{ ok=await savePartEdit(); }catch(e){ S.desk.partEdit.err="Could not save: "+(e.message||e.code); } renderModal(); if(ok){ if(S.desk.tab==="stock") renderDeskBody(); else if(S.desk.form) rerenderDForm(); } },
@@ -2661,9 +2720,12 @@ const ACT = {
   async imgdel(el){ const k=norm(el.dataset.pn); if(S.desk.imgDel!==k){ S.desk.imgDel=k; return renderModal(); } S.desk.imgDel=null;
     try{ await removePartImg(el.dataset.pn); if(S.desk.imgView) S.desk.imgView=null; dtoast("Image removed"); }catch(e){ dtoast("Could not remove – check the connection."); } renderModal(); renderDeskBody(); },
   psgo(){ S.phone.menu=false; S.phone.screen="pstock"; renderPhone(); setTimeout(()=>{ const i=document.querySelector('#phone [data-in="psq"]'); if(i&&!S.phone.psq) i.focus(); },50); },
-  psback(){ S.phone.screen="home"; renderPhone(); },
+  psback(){ if(S.phone.altView){ S.phone.altView=null; return renderPhone(); } S.phone.screen="home"; renderPhone(); },
   psfilter(el){ S.phone.psFilter=el.dataset.f; renderPhone(); },
-  psorder(el){ const it=itemByPn(el.dataset.pn); if(!it) return; S.phone.form=emptyForm(); S.phone.screen="new"; applyItem("phone",it); renderPhone(); },
+  psalt(el){ S.phone.altView=el.dataset.pn; renderPhone(); },
+  psaltx(){ S.phone.altView=null; renderPhone(); },
+  psnew(){ const q=String(S.phone.psq||"").trim(); S.phone.form=emptyForm(); S.phone.form.standalone=true; S.phone.form.newPart={pn:gtPn(q),name:"",mrp:"",err:""}; S.phone.form.fromStock=true; S.phone.screen="addpart"; renderPhone(); setTimeout(()=>{ const i=$("#np-name-phone"); if(i) i.focus(); },30); },
+  psorder(el){ const it=itemByPn(el.dataset.pn); if(!it) return; S.phone.altView=null; S.phone.form=emptyForm(); S.phone.screen="new"; applyItem("phone",it); renderPhone(); },
   phist(el){ S.desk.hist=el.dataset.pn; renderModal(); },
   phclose(){ S.desk.hist=null; renderModal(); },
   phln(el){ S.desk.hist=null; S.ln.desk.view=el.dataset.id; S.ln.desk.close=null; renderModal(); },
@@ -2779,6 +2841,9 @@ const IN = {
   vsq(el){ S.desk.vendQ=el.value; renderVendorTable(); },
   "pe-pn"(el){ const P=S.desk.partEdit; P.pn=el.value; const c=$("#pe-chg"), ch=norm(P.pn)&&norm(P.pn)!==P.key&&!P.tempPn; if(c) c.hidden=!ch; const n=$("#pe-newpn"); if(n) n.textContent=String(P.pn).toUpperCase().trim(); },
   "pe-newalt"(el){ S.desk.partEdit.newAlt=el.value; },
+  "pe-altedit"(el){ const E=S.desk.partEdit.altEdit; if(E){ E[el.dataset.k]=el.value; E.err=""; } },
+  "pe-newkit"(el){ S.desk.partEdit.newKit=el.value; },
+  "pe-newaltmk"(el){ S.desk.partEdit.newAltMk=el.value; },
   "rv-bill"(el){ const R=S.recvs[el.dataset.ctx]; R.billNo=el.value; },
   "rv-challan"(el){ const R=S.recvs[el.dataset.ctx]; R.challanNo=el.value; },
   "rv-note"(el){ S.recvs[el.dataset.ctx].lines[el.dataset.id].note=el.value; },
@@ -2878,6 +2943,9 @@ document.addEventListener("keydown", e=>{
   else if(e.key==="Escape" && S.desk.partEdit){ ACT.pecancel(); }
   else if(e.key==="Escape" && S.recvs.desk){ ACT.rvcancel(); }
   if(e.key==="Enter" && e.target.id==="pe-newalt"){ e.preventDefault(); ACT.peadd(); }
+  if(e.key==="Enter" && e.target.id==="pe-altedit"){ e.preventDefault(); ACT.pealtsave(); }
+  if(e.key==="Escape" && e.target.id==="pe-altedit"){ e.preventDefault(); ACT.pealtcancel(); }
+  if(e.key==="Enter" && e.target.id==="pe-newkit"){ e.preventDefault(); ACT.pekitadd(); }
 });
 
 /* ---------- start ---------- */
@@ -4554,7 +4622,132 @@ Object.assign(CH,{ async imgfile(el){ const f=el.files&&el.files[0], pn=el.datas
     O.imgBusy=norm(pn); redraw();
     try{ const d=await shrinkSmall(f); await savePartImg(pn,d,ph?"phone":"desk"); S._imgCache={}; if(O.imgView&&O.imgView.pn===pn) O.imgView.data=d; toast("Photo saved ✓"); }catch(e){ toast("Could not save the photo – check the connection."); }
     O.imgBusy=null; redraw(); } });
+Object.assign(CH,{ async altmk(el){ const mk=el.value; if(!mk) return; S.phone.altBusy=norm(el.dataset.a); renderPhone();
+    try{ await setAltMake(el.dataset.pn,el.dataset.a,mk); ptoast(`${el.dataset.a} → ${mk} ✓`); }catch(e){ ptoast("Could not save – check the connection."); }
+    S.phone.altBusy=null; renderPhone(); } });
 Object.assign(CH,{ lnf(el){ const ctx=el.dataset.ctx, F=S.ln[ctx].form; if(!F) return; F[el.dataset.k]=el.value; lnRender(ctx); } });
+</script>
+<script>
+"use strict";
+/* ================= CROSS-REFERENCE IMPORT (catalogue: brand no. + alternates + kit contents) ================= */
+const XR_GROUP_MAP={EICHER:"EICHER OE",MAHINDRA:"MAHINDRA OE"};
+const xrLoose=k=>{ k=norm(k); const m=k.match(/^([A-Z]+)0*(\d.*)$/); return m?m[1]+m[2]:k; };
+function xrClean(a){ let s=String(a||"").toUpperCase().trim(); s=s.replace(/^RANE-\s*/,""); s=s.replace(/\s+/g,""); return s; }
+function xrParse(rows){
+  const H=rows[0].map(h=>String(h||"").toUpperCase().trim()), col=re=>H.findIndex(h=>re.test(h));
+  const cPn=col(/P\.?\s*NO|PART/), cMake=col(/^MAKE$/), cType=col(/ITEM\s*TYPE|TYPE/), cKit=col(/KIT/), cAlt=col(/ALTERNATE/), cGrp=col(/^GROUP/), cRem=col(/REMARK/);
+  if(cPn<0||cAlt<0) throw new Error("Could not find the part no. and Alternate P No columns in the first sheet.");
+  const out=[]; let cur=null;
+  for(const r of rows.slice(1)){
+    const pn=String(r[cPn]||"").trim();
+    if(pn){ cur={pn:pn.toUpperCase(),make:cMake>=0?String(r[cMake]||"").trim():"",type:cType>=0?String(r[cType]||"").trim():"",kit:cKit>=0?String(r[cKit]||"").trim():"",alts:[],rem:[]}; out.push(cur); }
+    if(!cur) continue;
+    const a=String(r[cAlt]||"").trim(), g=String(r[cGrp]||"").trim().toUpperCase(), rm=cRem>=0?String(r[cRem]||"").trim():"";
+    if(a) a.split(/\+/).forEach(x=>{ const c=xrClean(x); if(norm(c)) cur.alts.push({a:c,raw:a,g,rm}); });
+    if(rm) cur.rem.push(rm);
+  }
+  return out;
+}
+function xrPlan(list,opt){
+  const brandOf=i=>norm(i.brand||""), isSameBrand=(i,mk)=>{ const b=brandOf(i); return !b||b===norm(mk); };
+  const ex=new Map(), lo=new Map(), add=(m,k,i)=>{ if(!k) return; if(!m.has(k)) m.set(k,[]); const a=m.get(k); if(!a.includes(i)) a.push(i); };
+  S.items.forEach(i=>{ const codes=[norm(showPn(i.pn)),...(i.alt||[]).map(norm)]; codes.forEach(c=>{ add(ex,c,i); add(lo,xrLoose(c),i); if(/^FA\d+00$/.test(c)) add(lo,xrLoose(c.slice(0,-2)),i); }); });
+  const mainOf=new Map(); S.items.forEach(i=>{ mainOf.set(norm(showPn(i.pn)),i); });
+  const P={upd:new Map(),neu:new Map(),dup:[],shared:[],cleaned:[],skipped:[],groupsNew:new Set(),catsNew:new Set(),merged:[]};
+  const grp=g=>{ if(!g||g==="NOT SPECIFIED") return ""; const m=XR_GROUP_MAP[g]||g; if(!S.groups.some(x=>norm(x)===norm(m))) P.groupsNew.add(m); return m; };
+  const ent=(tgt,e)=>{ const key=tgt?"u:"+tgt.pn:"n:"+xrLoose(e.pn); const M=tgt?P.upd:P.neu; if(!M.has(key)) M.set(key,{tgt,e,pns:[e.pn],alts:[],kit:[],dupOf:null}); else if(!M.get(key).pns.includes(e.pn)) M.get(key).pns.push(e.pn); return M.get(key); };
+  for(const e of list){
+    if(!opt.verify&&e.rem.some(r=>/verify/i.test(r))&&!e.alts.length) {}
+    const k=norm(e.pn), mk=e.make||"FLEETGUARD";
+    let tgt=mainOf.get(k)||null, how=tgt?"main":"";
+    if(!tgt){ const h=(ex.get(k)||[]).filter(i=>isSameBrand(i,mk)); if(h.length){ tgt=h[0]; how="alt"; } }
+    if(!tgt){ const h=(lo.get(xrLoose(k))||lo.get(/^FA\d+00$/.test(k)?xrLoose(k.slice(0,-2)):"")||[]).filter(i=>isSameBrand(i,mk)); if(h.length){ tgt=h[0]; how="spelling"; } }
+    if(!tgt){ for(const a of e.alts){ if(norm(a.a).length<=5) continue; const h=(ex.get(norm(a.a))||[]).filter(i=>isSameBrand(i,mk)); if(h.length){ tgt=h[0]; how="dup"; P.dup.push({e,tgt,via:"shares "+a.a}); break; } } }
+    if(!tgt&&k.length>=5){ const re=new RegExp("(^|[^A-Z0-9])"+k.replace(/[^A-Z0-9]/g,"")+"([^A-Z0-9]|$)"); const h=S.items.filter(i=>isSameBrand(i,mk)&&brandOf(i)&&re.test(String(i.name||"").toUpperCase())&&!/[+]/.test(String(i.name||""))); if(h.length===1){ tgt=h[0]; how="dup"; P.dup.push({e,tgt,via:"no. in part name"}); } }
+    if(tgt&&how==="dup"&&opt.dupOff&&opt.dupOff.has(e.pn)){ tgt=null; how=""; }
+    const E=ent(tgt,e); if(how==="spelling") P.merged.push({e,tgt});
+    const codes=new Set(tgt?[norm(showPn(tgt.pn)),...(tgt.alt||[]).map(norm)]:[]);
+    if(tgt&&!codes.has(k)) E.alts.push({a:e.pn,g:grp(mk.toUpperCase()==="FLEETGUARD"?"FLEETGUARD":mk.toUpperCase())});
+    for(const a of e.alts){
+      if(!opt.verify&&/verify/i.test(a.rm)) { P.skipped.push({e,a:a.a,why:"marked verify"}); continue; }
+      if(norm(a.a).length<=4){ P.skipped.push({e,a:a.a,why:"too short"}); continue; }
+      if(a.a!==String(a.raw).toUpperCase().trim()) P.cleaned.push({e,raw:a.raw,a:a.a});
+      if(codes.has(norm(a.a))||E.alts.some(x=>norm(x.a)===norm(a.a))) continue;
+      const others=(ex.get(norm(a.a))||[]).filter(i=>!tgt||i.pn!==tgt.pn); if(others.length) P.shared.push({e,a:a.a,others});
+      E.alts.push({a:a.a,g:grp(a.g)});
+    }
+    if(e.kit){ const have=new Set((tgt&&tgt.kit||[]).map(norm)); e.kit.split(/\s*\+\s*|,\s*/).map(x=>x.trim().toUpperCase()).filter(x=>norm(x)).forEach(c=>{ if(!have.has(norm(c))&&!E.kit.some(y=>norm(y)===norm(c))) E.kit.push(c); }); }
+  }
+  // drop updates with nothing to do
+  for(const [k,E] of P.upd) if(!E.alts.length&&!E.kit.length) P.upd.delete(k);
+  // new: other spellings become alternates
+  for(const E of P.neu.values()){ E.e.type&&!S.cats.some(c=>norm(c)===norm(E.e.type))&&P.catsNew.add(E.e.type); E.pns.slice(1).forEach(p=>{ if(!E.alts.some(x=>norm(x.a)===norm(p))) E.alts.push({a:p,g:"FLEETGUARD"}); }); }
+  return P;
+}
+function xrHTML(){ const X=S.desk.xr; if(!X) return "";
+  if(X.busy) return `<div class="modal-bg"><div class="modal" style="width:min(560px,100%)"><h2>Importing…</h2><p class="hint">${esc(X.busy)}</p></div></div>`;
+  if(X.done) return `<div class="modal-bg"><div class="modal" style="width:min(620px,100%)"><h2>✓ Cross-reference imported</h2><p>${X.done}</p><div class="npacts"><button class="btn ok" data-act="xrclose">Close</button></div></div></div>`;
+  const P=X.plan, upd=[...P.upd.values()], neu=[...P.neu.values()], types=[...new Set(neu.map(n=>n.e.type||"(no type)"))].sort();
+  const T=X.types, selNew=neu.filter(n=>T.has(n.e.type||"(no type)"));
+  const nAltU=upd.reduce((a,u)=>a+u.alts.length,0), nKitU=upd.filter(u=>u.kit.length).length, nAltN=selNew.reduce((a,u)=>a+u.alts.length,0), nKitN=selNew.filter(u=>u.kit.length).length;
+  const row=(E,isNew)=>`<tr><td class="mono nowrap">${isNew?esc(gtPn(E.e.pn)):esc(E.tgt.pn)}${isNew?"":`<br><span class="hint">${esc(showName(E.tgt.name)).slice(0,40)}</span>`}</td>${isNew?`<td>${esc(E.e.type)}</td>`:""}<td class="xralts">${E.alts.map(a=>`<span>${esc(a.a)}${a.g?` <i>${esc(a.g)}</i>`:""}</span>`).join("")||"—"}</td><td>${E.kit.length?`🧰 ${esc(E.kit.join(" + "))}`:"—"}</td></tr>`;
+  const sec=(t,n,body,open)=>`<details class="phsec" ${open?"open":""}><summary>${t} <span class="hint">(${n})</span></summary>${body}</details>`;
+  return `<div class="modal-bg"><div class="modal" role="dialog" aria-label="Import cross-reference" style="width:min(1150px,100%)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Import cross-reference – check before saving</h2><button class="btn sm" data-act="xrclose">Cancel</button></div>
+    <p class="hint" style="margin:4px 0 10px">${esc(X.file)} · ${X.list.length} catalogue part nos. Nothing is saved until you press <b>Import</b>. Existing part numbers, names, MRP, GST and HSN are never changed – only alternates (with make) and kit contents are added.</p>
+    <div class="phcards">
+      <div class="phcard"><span class="hint">Existing parts updated</span><b>${upd.length}</b><span class="hint">+${nAltU} alternates · ${nKitU} kits</span></div>
+      <div class="phcard"><span class="hint">New parts to create</span><b>${selNew.length}</b><span class="hint">of ${neu.length} · +${nAltN} alternates · ${nKitN} kits</span></div>
+      <div class="phcard"><span class="hint">Treated as same part (no duplicate)</span><b>${P.dup.length+P.merged.length}</b><span class="hint">check below</span></div>
+      <div class="phcard"><span class="hint">Shared with other brands</span><b>${P.shared.length}</b><span class="hint">linked, not merged</span></div>
+      <div class="phcard"><span class="hint">New groups</span><b>${P.groupsNew.size}</b><span class="hint">${esc([...P.groupsNew].join(", ")||"none")}</span></div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0"><label class="xrck"><input type="checkbox" data-ch="xrverify" ${X.opt.verify?"checked":""}> Include alternates the catalogue marks “verify”</label></div>
+    ${sec("✅ Same part, written differently / found by its own number – NOT created again",P.dup.length+P.merged.length,`<table class="inl"><thead><tr><th>Catalogue no.</th><th>Your part</th><th>Found by</th><th>Same part?</th></tr></thead><tbody>${P.merged.map(m=>`<tr><td class="mono">${esc(m.e.pn)}</td><td class="mono">${esc(m.tgt.pn)} <span class="hint">${esc(showName(m.tgt.name)).slice(0,40)}</span></td><td>spelling (zeros / V)</td><td>✓</td></tr>`).join("")}${P.dup.map(m=>`<tr><td class="mono">${esc(m.e.pn)}</td><td class="mono">${esc(m.tgt.pn)} <span class="hint">${esc(showName(m.tgt.name)).slice(0,40)}</span></td><td>${esc(m.via)}</td><td><label class="xrck"><input type="checkbox" data-ch="xrdup" data-pn="${esc(m.e.pn)}" checked> same part</label></td></tr>`).join("")}</tbody></table><p class="hint">Untick “same part” to create it as a separate new part instead.</p>`,true)}
+    ${sec("🔄 Existing parts – alternates / kit contents added",upd.length,`<div class="tbl-wrap" style="max-height:340px"><table class="inl"><thead><tr><th>Your part</th><th>Alternates to add (make)</th><th>Kit contents to add</th></tr></thead><tbody>${upd.map(u=>row(u,false)).join("")}</tbody></table></div>`)}
+    ${sec("🆕 New parts – choose which item types to create",neu.length,`<div class="xrtypes">${types.map(t=>{ const n=neu.filter(x=>(x.e.type||"(no type)")===t).length; return `<label class="xrck"><input type="checkbox" data-ch="xrtype" data-t="${esc(t)}" ${T.has(t)?"checked":""}> ${esc(t)} <span class="hint">(${n})</span></label>`; }).join("")}</div>
+      <div style="display:flex;gap:8px;margin:6px 0"><button class="btn sm" data-act="xrall" data-v="1">Tick all</button><button class="btn sm" data-act="xrall" data-v="0">Untick all</button></div>
+      <p class="hint">New parts are saved as <b>GT-&lt;no.&gt;</b>, name “&lt;no.&gt; &lt;item type&gt; FLEETGUARD”, group FLEETGUARD, category = item type. MRP / GST / HSN stay empty for you to fill.</p>
+      <div class="tbl-wrap" style="max-height:340px"><table class="inl"><thead><tr><th>New part</th><th>Item type</th><th>Alternates (make)</th><th>Kit contents</th></tr></thead><tbody>${selNew.map(u=>row(u,true)).join("")}</tbody></table></div>`)}
+    ${sec("🔗 Numbers shared with another brand's part (both keep it – e.g. Sofima, Luman, genuine)",P.shared.length,`<div class="tbl-wrap" style="max-height:260px"><table class="inl"><thead><tr><th>Catalogue no.</th><th>Alternate</th><th>Also on your</th></tr></thead><tbody>${P.shared.map(s=>`<tr><td class="mono">${esc(s.e.pn)}</td><td class="mono">${esc(s.a)}</td><td>${s.others.slice(0,3).map(o=>`<span class="mono">${esc(o.pn)}</span> <span class="hint">${esc(o.brand||"")}</span>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`)}
+    ${sec("🧹 Numbers cleaned / skipped",P.cleaned.length+P.skipped.length,`<table class="inl"><tbody>${P.cleaned.map(c=>`<tr><td class="mono">${esc(c.e.pn)}</td><td>“${esc(c.raw)}” → <b class="mono">${esc(c.a)}</b></td></tr>`).join("")}${P.skipped.map(c=>`<tr><td class="mono">${esc(c.e.pn)}</td><td>${esc(c.a)} – skipped (${esc(c.why)})</td></tr>`).join("")}</tbody></table>`)}
+    <div class="npacts" style="margin-top:12px"><button class="btn ok" data-act="xrgo">✓ Import ${upd.length} updates + ${selNew.length} new parts</button><button class="btn" data-act="xrclose">Cancel</button></div>
+  </div></div>`; }
+async function xrApply(){ const X=S.desk.xr, P=X.plan, now=new Date().toISOString(), who=deskUser().name;
+  const upd=[...P.upd.values()], neu=[...P.neu.values()].filter(n=>X.types.has(n.e.type||"(no type)"));
+  const merge=(it,E)=>{ const alt=[...(it.alt||[])], mk={...(it.altMk||{})}, have=new Set([norm(showPn(it.pn)),...alt.map(norm)]);
+    E.alts.forEach(a=>{ if(!have.has(norm(a.a))){ alt.push(a.a); have.add(norm(a.a)); } if(a.g&&!mk[norm(a.a)]) mk[norm(a.a)]=a.g; });
+    const kit=[...(it.kit||[])]; E.kit.forEach(c=>{ if(!kit.some(k=>norm(k)===norm(c))) kit.push(c); }); return {...it,alt,altMk:mk,kit}; };
+  X.busy="Adding groups and categories…"; renderModal();
+  if(P.groupsNew.size) await updateList("groups",cur=>mergeNames(cur,[...P.groupsNew]));
+  const cats=[...new Set(neu.map(n=>n.e.type).filter(t=>t&&!S.cats.some(c=>norm(c)===norm(t))))]; if(cats.length) await updateList("cats",cur=>mergeNames(cur,cats));
+  X.busy="Updating existing parts…"; renderModal();
+  const stockUpd=new Map(upd.filter(u=>!u.tgt._pending).map(u=>[norm(u.tgt.pn),u]));
+  let stock=S.stockItems.map(i=>stockUpd.has(norm(i.pn))?merge(i,stockUpd.get(norm(i.pn))):i);
+  const have=new Set(stock.map(i=>norm(i.pn))), added=[];
+  for(const n of neu){ const pn=gtPn(n.e.pn); if(have.has(norm(pn))||S.items.some(i=>norm(i.pn)===norm(pn))) continue; have.add(norm(pn));
+    added.push(merge({pn,name:`${n.e.pn} ${n.e.type||""} FLEETGUARD`.replace(/\s+/g," ").trim(),brand:"FLEETGUARD",cat:n.e.type||"",mrp:null,gst:null,hsn:"",alt:[],src:"Catalogue import "+now.slice(0,10)},n)); }
+  stock=[...stock,...added];
+  X.busy=`Saving stock list (${stock.length} parts)…`; renderModal();
+  await saveChunks("stock",stock);
+  for(const u of upd.filter(u=>u.tgt._pending)){ const np=S.newParts.find(x=>norm(x.pn)===norm(u.tgt.pn)); if(np) await saveNewPart(merge(np,u)); }
+  return {upd:upd.length,neu:added.length,alts:upd.reduce((a,u)=>a+u.alts.length,0)+added.reduce((a,i)=>a+(i.alt||[]).length,0),kits:upd.filter(u=>u.kit.length).length+added.filter(i=>(i.kit||[]).length).length}; }
+Object.assign(ACT,{
+  xrclose(){ S.desk.xr=null; renderModal(); renderDeskBody(); },
+  xrall(el){ const X=S.desk.xr; X.types=el.dataset.v==="1"?new Set([...X.plan.neu.values()].map(n=>n.e.type||"(no type)")):new Set(); renderModal(); },
+  async xrgo(){ const X=S.desk.xr; try{ const r=await xrApply(); X.busy=null; X.done=`${r.upd} existing parts updated · ${r.neu} new parts created · ${r.alts} alternates with make · ${r.kits} kits filled.<br><span class="hint">New parts are in Stock Items (group FLEETGUARD). Fill MRP / GST / HSN when you can.</span>`; }catch(e){ X.busy=null; X.err=1; dtoast("Import failed – nothing more was saved. "+(e.message||"")); } renderModal(); }
+});
+Object.assign(CH,{
+  async xrfile(el){ const f=el.files&&el.files[0]; el.value=""; if(!f) return;
+    try{ const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:"array"}); const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}); const list=xrParse(rows);
+      const opt={verify:true,dupOff:new Set()}; const plan=xrPlan(list,opt);
+      S.desk.xr={file:f.name,list,opt,plan,types:new Set([...plan.neu.values()].map(n=>n.e.type||"(no type)"))}; renderModal();
+    }catch(e){ dtoast("Could not read the sheet: "+(e.message||e)); } },
+  xrverify(el){ const X=S.desk.xr; X.opt.verify=el.checked; X.plan=xrPlan(X.list,X.opt); renderModal(); },
+  xrdup(el){ const X=S.desk.xr; if(el.checked) X.opt.dupOff.delete(el.dataset.pn); else X.opt.dupOff.add(el.dataset.pn); X.plan=xrPlan(X.list,X.opt); renderModal(); },
+  xrtype(el){ const X=S.desk.xr; if(el.checked) X.types.add(el.dataset.t); else X.types.delete(el.dataset.t); renderModal(); }
+});
 </script>
 </body>
 </html>
